@@ -183,11 +183,24 @@ export const MEDIA = {
  */
 export const SHOW_MOMENTS_WALL = false;
 
+/**
+ * The "camera roll" polaroid wall on the landing page is made of photos from the October Goa trip, so it is
+ * off while Goa is parked. Flip to true to bring it back; the journey pages that use it are unaffected.
+ */
+export const SHOW_TRIP_WALL_ON_HOME = false;
+
+/**
+ * The landing page review strip is also off while Goa is parked: every review so far is from the October
+ * Goa trip, and the cards print "city · Goa" and talk about it. The /reviews page is untouched. Flip to true
+ * to bring the strip back (or once there are reviews from other trips).
+ */
+export const SHOW_REVIEWS_ON_HOME = false;
+
 /* ------------------------------------------------------------------ */
 
 export const homeMeta = {
   title: "Plot Twist — Travel Differently.",
-  description: "Curated group trips. Sri Lanka's New Year takeover, and Goa twice: 18–21 Dec and New Year's. Pick a plot.",
+  description: "Curated group trips. The Sri Lanka New Year takeover, 29 Dec – 4 Jan. Pick a plot.",
 } as const;
 
 export const nav = {

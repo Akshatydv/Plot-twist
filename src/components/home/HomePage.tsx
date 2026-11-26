@@ -1,7 +1,7 @@
 import { Ticker } from "@/components/Ticker";
 import { Footer } from "@/components/Footer";
 import { WORLDS } from "@/content/homeWorlds";
-import { SHOW_MOMENTS_WALL } from "@/content/home";
+import { SHOW_MOMENTS_WALL, SHOW_TRIP_WALL_ON_HOME, SHOW_REVIEWS_ON_HOME } from "@/content/home";
 import { HomeAnalytics } from "./HomeAnalytics";
 import { HomeNav } from "./HomeNav";
 import { HomeHero, type HeroTrip } from "./HomeHero";
@@ -93,9 +93,10 @@ export async function HomePage() {
         <Curation />
         {/* Hidden, not deleted: flip SHOW_MOMENTS_WALL in content/home.ts to bring the photo wall back. */}
         {SHOW_MOMENTS_WALL && <MomentsWall />}
-        <TripWall tone="dark" />
+        {/* Hidden while Goa is parked: the wall is made of Goa trip photos. Flip SHOW_TRIP_WALL_ON_HOME in content/home.ts. */}
+        {SHOW_TRIP_WALL_ON_HOME && <TripWall tone="dark" />}
         <Trust ledger={ledger} />
-        {stripReviews.length > 0 && <ReviewsSection reviews={stripReviews} count={reviewStats.count} average={reviewStats.average} />}
+        {SHOW_REVIEWS_ON_HOME && stripReviews.length > 0 && <ReviewsSection reviews={stripReviews} count={reviewStats.count} average={reviewStats.average} />}
         <WhereNext worlds={WORLDS} />
         <FinalScene />
       </main>

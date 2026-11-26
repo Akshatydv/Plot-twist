@@ -206,14 +206,25 @@ const WORLD_LIST: World[] = [
   },
 ];
 
-export const WORLDS: World[] = WORLD_LIST.map((w) => ({ ...w, kicker: noNumber(w.kicker) }));
+/**
+ * PARKED, NOT DELETED. Goa (both departures) is off the landing page for now; only Sri Lanka is shown.
+ * The two Goa entries stay in WORLD_LIST, and the Goa journeys, pages, PDFs and posters are all still
+ * live at their own URLs. To bring a trip back to the landing page, remove its key from this set.
+ */
+const PARKED_KEYS = new Set<string>(["goaopener", "goa"]);
+
+/** Every trip the registry knows about, including parked ones. */
+export const ALL_WORLDS: World[] = WORLD_LIST.map((w) => ({ ...w, kicker: noNumber(w.kicker) }));
+
+/** What the landing page, its nav, hero, cards, ledger and "where next" render. */
+export const WORLDS: World[] = ALL_WORLDS.filter((w) => !PARKED_KEYS.has(w.key));
 
 // A world pointing at a journey that isn't in the registry would render a
 // dead ENTER button, and one pointing at a RETIRED journey would send visitors
 // to a URL that just bounces them home. Fail the build instead. (Bali, Journey
 // 01, is retired and deliberately not listed above — see `retired` in
 // content/journeys/types.ts.)
-for (const w of WORLDS) {
+for (const w of ALL_WORLDS) {
   if (!w.journeyId) continue;
   const j = journeyById(w.journeyId);
   if (!w.href || !j) {
