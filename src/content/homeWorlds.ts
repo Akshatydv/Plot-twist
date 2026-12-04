@@ -19,6 +19,7 @@ import "server-only";
 import { journeyById, journeyHref } from "@/content/journeys";
 import { GOA, facts as goaFacts, price as goaPrice } from "@/content/goa";
 import { trip as slTrip, price as slPrice } from "@/content/srilanka";
+import { trip as ahTrip, itinerary as ahItinerary, included as ahIncluded } from "@/content/afterhours";
 import { brand } from "@/content/site";
 import { MEDIA, type MediaSlot } from "@/content/home";
 
@@ -105,7 +106,7 @@ function hrefFor(id: string): string | null {
 }
 
 /**
- * Two trips: Sri Lanka, then Goa (18–21 Dec, then New Year's). Bir × Barot and Thailand × EDC are retired.
+ * Sri Lanka, Thailand (The After Hours Club), then Goa (18–21 Dec, then New Year's; parked). Bir × Barot and Thailand × EDC are retired.
  * Kickers carry no journey numbers — trips are named by place only.
  */
 const noNumber = (k: string) => k.replace(/^JOURNEY\s*\d+\s*[·—-]\s*/i, "").trim();
@@ -143,6 +144,41 @@ const WORLD_LIST: World[] = [
         // Heavier through the middle than the other worlds: the bright coastal frames are
         // busy exactly where the facts sit, and white type on it needs a real floor.
         "linear-gradient(180deg,rgba(27,18,6,0.5) 0%,rgba(27,18,6,0.05) 26%,rgba(27,18,6,0.62) 46%,rgba(22,13,4,0.86) 64%,rgba(18,10,3,0.96) 100%)",
+    },
+  },
+  {
+    key: "afterhours",
+    // Journey 5 — Thailand: The After Hours Club (content/afterhours.ts). The month and the
+    // price aren't set, so they are read as unconfirmed and render as the page says them.
+    journeyId: "JOURNEY 5",
+    href: hrefFor("JOURNEY 5"),
+    followHref: brand.instagramUrl,
+    name: "THAILAND",
+    label: "THAILAND",
+    fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price announced with the dates.`,
+    kicker: journeyById("JOURNEY 5")?.nav?.kicker ?? "THE AFTER HOURS CLUB",
+    tagline: "Krabi, Samui, Phi Phi and Phuket. One full moon in the middle.",
+    vibes: ["FULL MOON PARTY", "PHI PHI", "KRABI", "PHUKET"],
+    dates: ahTrip.dates.confirmed ? ahTrip.dates.value : ahTrip.dates.pending.toUpperCase(),
+    datesShort: ahTrip.dates.confirmed ? ahTrip.dates.value : "BY THE FULL MOON",
+    duration: `${ahItinerary.days.length} DAYS`,
+    // Not a rupee figure, so the panel labels it PRICE rather than FROM.
+    price: ahTrip.price.confirmed ? rupees(ahTrip.price.value) : "WITH THE DATES",
+    status: { label: "APPLICATIONS OPEN", open: true },
+    // The Thailand page's own hero cut (public/videos/thailand/afterhours).
+    media: {
+      video: { src: "/videos/thailand/afterhours/hero.mp4", srcMobile: "/videos/thailand/afterhours/hero-tall.mp4" },
+      poster: "/videos/thailand/afterhours/hero-poster.jpg",
+      reel: [{ kind: "image", src: "/videos/thailand/afterhours/hero-poster.jpg", focal: "50% 50%" }],
+    },
+    theme: {
+      bg: "#2b0f1c",
+      fg: "#ffffff",
+      accent: "#ff4f87",
+      accent2: "#ffb3cc",
+      type: "display",
+      scrim:
+        "linear-gradient(180deg,rgba(43,15,28,0.5) 0%,rgba(43,15,28,0.05) 30%,rgba(43,15,28,0.55) 50%,rgba(30,8,20,0.88) 68%,rgba(20,5,14,0.96) 100%)",
     },
   },
   {
@@ -207,7 +243,7 @@ const WORLD_LIST: World[] = [
 ];
 
 /**
- * PARKED, NOT DELETED. Goa (both departures) is off the landing page for now; only Sri Lanka is shown.
+ * PARKED, NOT DELETED. Goa (both departures) is off the landing page for now; Sri Lanka and Thailand are shown.
  * The two Goa entries stay in WORLD_LIST, and the Goa journeys, pages, PDFs and posters are all still
  * live at their own URLs. To bring a trip back to the landing page, remove its key from this set.
  */
