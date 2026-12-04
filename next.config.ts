@@ -45,7 +45,8 @@ const nextConfig: NextConfig = {
       // Thailand x EDC and Bir x Barot are off the site (their code is kept). Temporary redirects, so bringing them back is deleting these lines.
       { source: "/going-to-edc-thailand-alone", destination: "/", permanent: false },
       { source: "/festival-trips-for-solo-travellers", destination: "/", permanent: false },
-      { source: "/thailand", destination: "/", permanent: false },
+      // /thailand is the short link for Journey 5, The After Hours Club.
+      { source: "/thailand", destination: "/journey/thailand", permanent: false },
       { source: "/journey/thailand-edc", destination: "/", permanent: false },
       { source: "/journey/bir-barot", destination: "/", permanent: false },
     ];

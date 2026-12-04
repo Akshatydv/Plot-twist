@@ -69,7 +69,13 @@ export type LadderRung = {
  * a countdown to midnight at its centre. See components/srilanka/SriLankaPage.tsx
  * and docs/sri-lanka-design.md.
  */
-export type JourneyPageVariant = "mystery" | "reveal" | "edc" | "bir" | "srilanka" | "goaopener";
+/**
+ * "afterhours" is the sixth: Journey 5, Thailand — The After Hours Club.
+ * Four chapters (Phuket, Phi Phi, Krabi, the Full Moon Party), each opened by
+ * its own one-off transition, then the whole week on one screen. See
+ * components/afterhours/AfterHoursPage.tsx and docs/thailand-after-hours-design.md.
+ */
+export type JourneyPageVariant = "mystery" | "reveal" | "edc" | "bir" | "srilanka" | "goaopener" | "afterhours";
 
 export type JourneyConfig = {
   /** The stored id. Written to every application row and every analytics event. */

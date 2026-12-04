@@ -1230,3 +1230,105 @@ body {
   .sl .bir-kenburns { animation: none; }
   .sl .bir-grade { filter: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* THAILAND — THE AFTER HOURS CLUB (Journey 5)                         */
+/* Scoped under .ah exactly as Sri Lanka is under .sl. Four palettes,   */
+/* one per chapter, plus the page's own ink and bone.                   */
+/* ------------------------------------------------------------------ */
+.ah {
+  /* BRAND ONLY: pink and white (and the brand's sand, ink and dusk as grounds).
+     The four chapters differ by ground, light, layout and transition — never
+     by a new accent colour. */
+  --ah-pink: #ff4f87;
+  --ah-pink-soft: #ffb3cc;
+  --ah-pink-hot: #ff2e8a;
+  --ah-pink-deep: #c81e5a;
+  --ah-white: #ffffff;
+  --ah-bone: #ffffff;
+  --ah-ink: #0d0709;
+  --ah-dusk: #2b0f1c;
+  --ah-night: #07040a;
+  --ah-moon: #fff6ee;
+  --edc-hot: var(--ah-pink);
+  background: var(--ah-ink);
+  color: var(--ah-bone);
+}
+
+/* neon type: a glow built from stacked shadows, not a filter */
+.ah-neon {
+  color: #fff;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 12px var(--glow, var(--ah-pink-hot)),
+    0 0 28px var(--glow, var(--ah-pink-hot)),
+    0 0 60px var(--glow, var(--ah-pink-hot));
+}
+/* a tube starting up: a few stutters, then on */
+.ah-flicker {
+  /* hard cuts between near-identical stops; fill backwards only, so it rests lit */
+  animation: ah-flicker 1.6s linear backwards;
+}
+@keyframes ah-flicker {
+  0%, 7.9% { opacity: 0; }
+  8%, 11.9% { opacity: 1; }
+  12%, 19.9% { opacity: 0.1; }
+  20%, 23.9% { opacity: 1; }
+  24%, 33.9% { opacity: 0.2; }
+  34%, 37.9% { opacity: 1; }
+  38%, 43.9% { opacity: 0.4; }
+  44%, 100% { opacity: 1; }
+}
+/* the mist the cliffs part through */
+.ah-mist {
+  background:
+    radial-gradient(40% 30% at 30% 60%, rgba(255,255,255,0.55), transparent 70%),
+    radial-gradient(45% 35% at 70% 45%, rgba(255,241,220,0.5), transparent 70%),
+    radial-gradient(60% 40% at 50% 80%, rgba(255,179,204,0.35), transparent 70%);
+}
+
+/* the steady hum afterwards: barely perceptible */
+.ah-hum {
+  animation: ah-hum 4s ease-in-out infinite;
+}
+@keyframes ah-hum {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.86; }
+}
+/* the sea's surface, bobbing */
+.ah-bob {
+  animation: ah-bob 5.5s ease-in-out infinite;
+}
+@keyframes ah-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+/* the moon's halo breathing */
+.ah-halo {
+  animation: ah-halo 6s ease-in-out infinite;
+}
+@keyframes ah-halo {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+/* a running marquee, for the experience strip */
+.ah-marquee {
+  animation: ah-marquee 38s linear infinite;
+}
+@keyframes ah-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-flicker,
+  .ah-hum,
+  .ah-bob,
+  .ah-halo,
+  .ah-marquee { animation: none !important; }
+}
+
+/* PHONES: the same memory guard as Bir and Sri Lanka. */
+@media (max-width: 767px) {
+  .ah .bir-kenburns { animation: none; }
+  .ah .bir-grade { filter: none; }
+}

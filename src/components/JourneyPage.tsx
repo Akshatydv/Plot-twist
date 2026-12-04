@@ -21,6 +21,7 @@ import { ChaosPage } from "./thailand/ChaosPage";
 import { BirPage } from "@/components/bir/BirPage";
 import { SriLankaPage } from "@/components/srilanka/SriLankaPage";
 import { GoaDecPage } from "@/components/goadec/GoaDecPage";
+import { AfterHoursPage } from "@/components/afterhours/AfterHoursPage";
 import type { JourneyConfig } from "@/content/journeys";
 
 /**
@@ -86,6 +87,17 @@ export function JourneyPage({ journey }: { journey: JourneyConfig }) {
       <JourneyProvider journey={journey}>
         <PlotProvider>
           <SriLankaPage />
+        </PlotProvider>
+      </JourneyProvider>
+    );
+  }
+
+  /* THAILAND — THE AFTER HOURS CLUB. Journey 5. Same wrapper contract as the others. */
+  if (journey.pageVariant === "afterhours") {
+    return (
+      <JourneyProvider journey={journey}>
+        <PlotProvider>
+          <AfterHoursPage />
         </PlotProvider>
       </JourneyProvider>
     );

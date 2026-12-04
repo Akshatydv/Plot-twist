@@ -24,7 +24,11 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * cup crammed with copy stops being an object. It is revealed on hover and
  * focus as a taped slip, the same vocabulary as every other annotation here.
  */
-export function ContactTeaCup() {
+export function ContactTeaCup({ whatsappNumber, prefill }: {
+  /** A trip with its own line (Thailand: The After Hours Club) passes it here; every other page uses the site-wide env number. */
+  whatsappNumber?: string;
+  prefill?: string;
+} = {}) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   /** Hover OR keyboard focus reveals the supporting line. Driven by state rather
@@ -32,8 +36,8 @@ export function ContactTeaCup() {
   const [hinting, setHinting] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
-  const number = contact.whatsappNumber.replace(/[^\d]/g, "");
-  const href = `https://wa.me/${number}?text=${encodeURIComponent(contact.prefill)}`;
+  const number = (whatsappNumber ?? contact.whatsappNumber).replace(/[^\d]/g, "");
+  const href = `https://wa.me/${number}?text=${encodeURIComponent(prefill ?? contact.prefill)}`;
 
   /* Collapse the mobile slip on an outside tap or Escape. */
   useEffect(() => {

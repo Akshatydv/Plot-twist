@@ -1,10 +1,11 @@
-import { permanentRedirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 /**
- * /thailand was the preview of the rebuilt Thailand × EDC page. The rebuild is
- * now live at /journey/3, so this route permanently redirects there - one URL
- * per trip, and any link shared during the preview still lands.
+ * /thailand is the short link for Journey 5 — Thailand, The After Hours Club —
+ * which lives at /journey/thailand. next.config.ts redirects first; this is the
+ * fallback if that redirect is ever removed. Temporary, so the short link can
+ * point at a different Thailand trip later without anything cached against it.
  */
 export default function Page() {
-  permanentRedirect("/");
+  redirect("/journey/thailand");
 }
