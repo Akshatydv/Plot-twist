@@ -7,10 +7,8 @@
  * registry needs, plus a parked hunt so the contract is complete.
  *
  * ─── NOT CONFIRMED ──────────────────────────────────────────────────────────
- * No dates, no price, no seat count. `seo` deliberately carries no
- * startDate/endDate: an ISO date in structured data is a fact stated to a
- * machine. Add them only once they are signed off, together with
- * `trip.dates` in content/afterhours.ts.
+ * Dates are confirmed: 20–26 January 2027 (keep `seo` in step with
+ * `trip.dates` in content/afterhours.ts). No price, no seat count yet.
  *
  * ─── IN THE MENU ───────────────────────────────────────────────────────────
  * Listed in the masthead menu as THAILAND · THE AFTER HOURS CLUB. Remove `nav`
@@ -39,6 +37,8 @@ export const JOURNEY_5: JourneyConfig = {
       "The After Hours Club: seven days from Krabi to Koh Samui and the Full Moon Party on Haad Rin Beach, Koh Phangan, then back to the Andaman for Phi Phi and a last night in Phuket.",
     destination: "Krabi, Koh Samui, Koh Phangan, Phi Phi & Phuket, Thailand",
     image: "/photos/home/thailand-krabi.jpg",
+    startDate: "2027-01-20",
+    endDate: "2027-01-26",
   },
 
   pageVariant: "afterhours",

@@ -97,16 +97,16 @@ const clip = (c: PhotoCredit, alt: string, focus = "50% 50%"): MediaSlot => ({
 /**
  * The facts block. Every field that is not yet decided carries its own
  * `confirmed: false` and the line the page shows instead. The Full Moon Party
- * follows the lunar calendar, so the trip's dates are set by the moon — that
- * much is true before anything else is fixed.
+ * follows the lunar calendar, so the moon set the dates: 20–26 January 2027,
+ * with the full moon on the 22nd. Price is still to be signed off.
  */
 export const trip = {
   name: "THAILAND",
   campaign: "THE AFTER HOURS CLUB",
   route: ["KRABI", "KOH SAMUI", "KOH PHANGAN", "PHI PHI", "PHUKET"] as const,
-  dates: { confirmed: false, value: "", pending: "Set by the full moon" },
-  duration: { confirmed: false, value: "", pending: "Dates announced soon" },
-  price: { confirmed: false, value: "", pending: "Announced with the dates" },
+  dates: { confirmed: true, value: "20 — 26 JAN", long: "20 JAN 2027 — 26 JAN 2027", pending: "" },
+  duration: { confirmed: true, value: "7 DAYS · 6 NIGHTS", pending: "" },
+  price: { confirmed: false, value: "", pending: "Shared on request" },
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -150,7 +150,7 @@ export const premise = {
   label: "THE PREMISE",
   lines: ["This isn't a tour.", "It's four worlds,", "one crew,", "and one very big night."] as const,
   body: "Every chapter has its own light, its own pace and its own best hour. We move between them together, so the trip plays like a film instead of a checklist.",
-  scribble: "the moon decides the dates.",
+  scribble: "the moon picked the dates.",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -299,7 +299,7 @@ export const chapters: readonly Chapter[] = [
 
 /** Said on screen in the finale, because the pictures are mood. */
 export const fullMoonNote =
-  "The party is Haad Rin's, not ours: it's a public beach party held around the full moon. Pictures here are mood, not Haad Rin. What we cover on the night is confirmed with the dates.";
+  "The party is Haad Rin's, not ours: it's a public beach party held around the full moon. Pictures here are mood, not Haad Rin. What we cover on the night is confirmed in writing before you pay.";
 
 /* ------------------------------------------------------------------ */
 /* the route                                                           */
@@ -342,7 +342,9 @@ export type ItineraryDay = {
   where: string;
   /** The tile's two-word place. */
   short: string;
-  beats: readonly { when: "DAY" | "GOLDEN HOUR" | "AFTER DARK"; what: string }[];
+  beats: readonly { when: "MORNING" | "DAY" | "GOLDEN HOUR" | "AFTER DARK" | "LATE"; what: string }[];
+  /** The "oh wow, we're doing that too" tags. */
+  chips?: readonly string[];
   stay: string;
   move?: { how: string; mode: "ferry" | "boat" | "road" | "flight" };
   peak?: boolean;
@@ -362,61 +364,82 @@ export const itinerary = {
   ],
   days: [
     {
-      day: "01", date: "20", ground: "krabi", tag: "KRABI · ARRIVAL", title: "TOUCHDOWN", where: "KRABI", short: "KRABI",
+      day: "01", date: "20", ground: "krabi", tag: "PHUKET → KRABI · ARRIVAL", title: "TOUCHDOWN", where: "PHUKET → KRABI", short: "KRABI",
       beats: [
-        { when: "DAY", what: "Land in Krabi, check in, find the water" },
+        { when: "DAY", what: "Land in Phuket. Your trip leader is waiting at arrivals" },
+        { when: "DAY", what: "Road to Krabi: windows down, limestone cliffs rising out of the green" },
+        { when: "DAY", what: "Check in, first swim, first cold drink" },
         { when: "GOLDEN HOUR", what: "First sunset between the limestone" },
-        { when: "AFTER DARK", what: "The welcome night: the crew meets properly" },
+        { when: "AFTER DARK", what: "The social dinner: one long table, everyone meets properly" },
+        { when: "AFTER DARK", what: "Then the first night out: Ao Nang's beach bars" },
       ],
-      stay: "Krabi", slot: still(photos.krabiStack, "A limestone sea stack off a Krabi beach, one longtail moored in green water", "40% 50%"), scribble: "hi, strangers",
+      chips: ["PHUKET → KRABI","SOCIAL DINNER","FIRST NIGHT OUT"],
+      stay: "Krabi", move: { how: "Land in Phuket, then the road to Krabi", mode: "road" }, slot: still(photos.krabiStack, "A limestone sea stack off a Krabi beach, one longtail moored in green water", "40% 50%"), scribble: "hi, strangers",
     },
     {
       day: "02", date: "21", ground: "samui", tag: "KOH SAMUI · THE GULF", title: "COAST TO COAST", where: "KRABI → KOH SAMUI", short: "SAMUI",
       beats: [
-        { when: "DAY", what: "Road across to the Gulf coast, then the ferry to Samui" },
-        { when: "GOLDEN HOUR", what: "First look at the other sea" },
-        { when: "AFTER DARK", what: "Samui after dark" },
+        { when: "MORNING", what: "Last Krabi swim, breakfast, then the road across to the Gulf coast" },
+        { when: "DAY", what: "Ferry over to Koh Samui" },
+        { when: "GOLDEN HOUR", what: "Chaweng Beach: first look at the other sea" },
+        { when: "AFTER DARK", what: "Dinner, then Soi Green Mango" },
+        { when: "AFTER DARK", what: "Then Sound Club: Samui's big night out" },
       ],
+      chips: ["FERRY TO SAMUI","GREEN MANGO","SOUND CLUB"],
       stay: "Koh Samui", move: { how: "Road to the Gulf coast, then the ferry", mode: "ferry" },
       slot: clip(footage.aerial, "An aerial drift over turquoise shallows and a green coastline", "18% 50%"), scribble: "andaman → gulf",
     },
     {
       day: "03", date: "22", ground: "fullmoon", tag: "KOH PHANGAN · AFTER HOURS", title: "THE FULL MOON PARTY", where: "KOH SAMUI → HAAD RIN · KOH PHANGAN", short: "FULL MOON", peak: true,
       beats: [
-        { when: "DAY", what: "A slow Samui day. Save everything for tonight." },
-        { when: "GOLDEN HOUR", what: "Neon body paint, then across to Koh Phangan" },
+        { when: "DAY", what: "A slow Samui morning, then the sights: Big Buddha, Wat Plai Laem, the Hin Ta Hin Yai rocks" },
+        { when: "DAY", what: "Fisherman's Village in Bophut for lunch" },
+        { when: "GOLDEN HOUR", what: "Neon body paint, then the boat across to Koh Phangan" },
         { when: "AFTER DARK", what: "Haad Rin Beach under the full moon" },
+        { when: "LATE", what: "The return ferry from Koh Phangan, on the full moon night itself" },
       ],
-      stay: "Koh Samui", move: { how: "Across to Koh Phangan for the night", mode: "boat" },
+      chips: ["FULL MOON","BODY PAINT","HAAD RIN","BOAT BACK TO SAMUI"],
+      stay: "Koh Samui", move: { how: "Across to Koh Phangan, and the return ferry the same night", mode: "boat" },
       slot: still(photos.beams, "Beams of light cutting through haze above a night crowd", "50% 45%"), scribble: "the one we came for",
     },
     {
       day: "04", date: "23", ground: "krabi", tag: "KRABI · LAST LIGHT", title: "BACK TO THE ANDAMAN", where: "KOH SAMUI → KRABI", short: "KRABI",
       beats: [
-        { when: "DAY", what: "Ferry back to the mainland, road across to Krabi" },
+        { when: "MORNING", what: "Ferry back to the mainland, road across to Krabi" },
+        { when: "DAY", what: "Longtail to Railay: Phra Nang Cave Beach and the cliff viewpoint" },
         { when: "GOLDEN HOUR", what: "Railay at sunset, cliffs on both sides" },
-        { when: "AFTER DARK", what: "Dinner by the water, an easy night" },
+        { when: "AFTER DARK", what: "Dinner at the Ao Nang night market" },
+        { when: "AFTER DARK", what: "Then the beach bars, with the crew" },
       ],
+      chips: ["LONGTAIL TO RAILAY","VIEWPOINT","NIGHT MARKET"],
       stay: "Krabi", move: { how: "Ferry to the mainland, then the road to Krabi", mode: "road" },
       slot: still(photos.krabiSunset, "A longtail boat on the sand at sunset, the sun low over the sea", "50% 55%"), scribble: "best sunset of the week",
     },
     {
       day: "05", date: "24", ground: "phiphi", tag: "PHI PHI · FULL SUN", title: "THE PHI PHI TOUR", where: "KRABI → PHI PHI", short: "PHI PHI",
       beats: [
-        { when: "DAY", what: "Maya Bay, Pileh Lagoon and the coves without names" },
+        { when: "MORNING", what: "Longtail boat out from the beach: it is a proper boat day" },
+        { when: "DAY", what: "Maya Bay, the Phi Phi cove from the postcards" },
+        { when: "DAY", what: "Pileh Lagoon: swim in the water that glows green" },
+        { when: "DAY", what: "Snorkelling over the reef at Monkey Beach and Viking Cave" },
         { when: "GOLDEN HOUR", what: "Back across the water as the light goes" },
-        { when: "AFTER DARK", what: "Last night in Krabi" },
+        { when: "AFTER DARK", what: "Last night in Krabi: beach bars and one more song" },
       ],
+      chips: ["LONGTAIL TO PHI PHI","MAYA BAY","SNORKELLING","LAGOON SWIM"],
       stay: "Krabi", move: { how: "Out to Phi Phi by boat, and back", mode: "boat" },
       slot: still(photos.phiphiAerial, "The Phi Phi islands from the air, turquoise water dotted with boats", "50% 58%"), scribble: "water you can see through",
     },
     {
       day: "06", date: "25", ground: "phuket", tag: "PHUKET · GOLDEN HOUR", title: "THE LAST NIGHT", where: "KRABI → PHUKET", short: "PHUKET",
       beats: [
-        { when: "DAY", what: "Road to Phuket, the afternoon by the water" },
+        { when: "MORNING", what: "Road to Phuket, a slow brunch" },
+        { when: "DAY", what: "Explore Old Phuket Town, the Sino-Portuguese streets and street food" },
+        { when: "DAY", what: "Big Buddha and the Promthep Cape viewpoint" },
         { when: "GOLDEN HOUR", what: "The sunset session on the west coast" },
-        { when: "AFTER DARK", what: "Phuket after dark. The last night out." },
+        { when: "AFTER DARK", what: "Dinner in Patong, then the last night out: Illuzion" },
+        { when: "LATE", what: "Walking Street chaos: Bangla Road till the lights come up" },
       ],
+      chips: ["OLD TOWN","BIG BUDDHA","ILLUZION","WALKING STREET"],
       stay: "Phuket", move: { how: "Road to Phuket", mode: "road" },
       slot: still(photos.kalim, "A pink and orange sunset over a rocky Phuket beach", "50% 60%"), scribble: "one more song",
     },
@@ -439,15 +462,16 @@ export const included = {
   label: "WHAT'S INCLUDED",
   headline: "The plot is handled. You just show up.",
   confirmed: false,
-  pending: "This list is being finalised with the dates and price. You get the final version in writing before you pay anything.",
+  pending: "This list is being finalised with the price. You get the final version in writing before you pay anything.",
   items: [
-    { k: "STAYS", v: "Handpicked stays in every chapter" },
-    { k: "TRANSFERS", v: "Every move on the route: Krabi to Samui, across to Koh Phangan, back to Krabi, on to Phuket" },
-    { k: "ACTIVITIES", v: "The Phi Phi tour by boat: Maya Bay, Pileh Lagoon and the coves" },
+    { k: "STAYS", v: "3 and 4-star luxury properties in every chapter, shared rooms, breakfast on the house" },
+    { k: "TRANSFERS", v: "Every move on the route: Phuket airport to Krabi, on to Samui, across to Koh Phangan and back on the full moon night, then Krabi and Phuket" },
+    { k: "MEALS", v: "Daily breakfast, the welcome social dinner and the group dinners named in the itinerary" },
+    { k: "ACTIVITIES", v: "The Phi Phi tour by longtail boat: Maya Bay, Pileh Lagoon, snorkelling and the coves" },
     { k: "TRIP LEADER", v: "With the group from the first night to the last" },
     { k: "GROUP EXPERIENCES", v: "The welcome night, the sunset sessions, and the nights we plan together" },
   ],
-  excluded: ["Flights to and from Thailand", "Travel insurance", "Personal spends"],
+  excluded: ["Flights to and from Thailand", "Drinks", "Meals other than those mentioned in the itinerary", "Club and party entries", "Personal expenses", "Travel insurance"],
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -491,7 +515,7 @@ export const sticky = {
   short: "I'M IN",
   href: "#apply",
   meta: "THAILAND · THE AFTER HOURS CLUB",
-  line: "Dates follow the full moon.",
+  line: "20–26 Jan · full moon on the 22nd.",
 } as const;
 
 export const credits = {

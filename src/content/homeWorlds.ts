@@ -155,15 +155,15 @@ const WORLD_LIST: World[] = [
     followHref: brand.instagramUrl,
     name: "THAILAND",
     label: "THAILAND",
-    fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price announced with the dates.`,
+    fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price shared on request.`,
     kicker: journeyById("JOURNEY 5")?.nav?.kicker ?? "THE AFTER HOURS CLUB",
     tagline: "Krabi, Samui, Phi Phi and Phuket. One full moon in the middle.",
     vibes: ["FULL MOON PARTY", "PHI PHI", "KRABI", "PHUKET"],
-    dates: ahTrip.dates.confirmed ? ahTrip.dates.value : ahTrip.dates.pending.toUpperCase(),
+    dates: ahTrip.dates.confirmed ? ahTrip.dates.long : ahTrip.dates.pending.toUpperCase(),
     datesShort: ahTrip.dates.confirmed ? ahTrip.dates.value : "BY THE FULL MOON",
     duration: `${ahItinerary.days.length} DAYS`,
     // Not a rupee figure, so the panel labels it PRICE rather than FROM.
-    price: ahTrip.price.confirmed ? rupees(ahTrip.price.value) : "WITH THE DATES",
+    price: ahTrip.price.confirmed ? rupees(ahTrip.price.value) : "ON REQUEST",
     status: { label: "APPLICATIONS OPEN", open: true },
     // The Thailand page's own hero cut (public/videos/thailand/afterhours).
     media: {
