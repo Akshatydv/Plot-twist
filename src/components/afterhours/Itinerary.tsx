@@ -102,8 +102,8 @@ function DayCard({ d, i, total, progress, live }: { d: ItineraryDay; i: number; 
           </h3>
 
           <ol className="mt-4 min-h-0 flex-1 overflow-hidden sm:mt-6">
-            {d.beats.map((b) => (
-              <li key={b.when} className="grid grid-cols-[5.4rem_1fr] items-baseline gap-3 border-t py-2.5 sm:grid-cols-[7rem_1fr] sm:py-3.5" style={{ borderColor: g.rule }}>
+            {d.beats.map((b, bi) => (
+              <li key={bi} className="grid grid-cols-[5.4rem_1fr] items-baseline gap-3 border-t py-2.5 sm:grid-cols-[7rem_1fr] sm:py-3.5" style={{ borderColor: g.rule }}>
                 <span className="text-[9px] font-semibold tracked sm:text-[10px]" style={{ color: g.accent }}>
                   {b.when}
                 </span>
