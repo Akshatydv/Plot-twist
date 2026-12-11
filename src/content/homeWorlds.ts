@@ -106,7 +106,7 @@ function hrefFor(id: string): string | null {
 }
 
 /**
- * Sri Lanka, Thailand (The After Hours Club), then Goa (18–21 Dec, then New Year's; parked). Bir × Barot and Thailand × EDC are retired.
+ * Sri Lanka, Thailand (Songkran Edition), then Goa (18–21 Dec, then New Year's; parked). Bir × Barot and Thailand × EDC are retired.
  * Kickers carry no journey numbers — trips are named by place only.
  */
 const noNumber = (k: string) => k.replace(/^JOURNEY\s*\d+\s*[·—-]\s*/i, "").trim();
@@ -148,28 +148,28 @@ const WORLD_LIST: World[] = [
   },
   {
     key: "afterhours",
-    // Journey 5 — Thailand: The After Hours Club (content/afterhours.ts). The month and the
-    // price aren't set, so they are read as unconfirmed and render as the page says them.
+    // Journey 5 — Thailand: Songkran Edition (content/afterhours.ts). Dates are set; the
+    // price is on request, so it renders as the page says it.
     journeyId: "JOURNEY 5",
     href: hrefFor("JOURNEY 5"),
     followHref: brand.instagramUrl,
     name: "THAILAND",
     label: "THAILAND",
-    fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price shared on request.`,
-    kicker: journeyById("JOURNEY 5")?.nav?.kicker ?? "THE AFTER HOURS CLUB",
-    tagline: "Krabi, Samui, Phi Phi and Phuket. One full moon in the middle.",
-    vibes: ["FULL MOON PARTY", "PHI PHI", "KRABI", "PHUKET"],
+    fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price on request. First 10 pre-registrations get a flat ₹5,000 off.`,
+    kicker: journeyById("JOURNEY 5")?.nav?.kicker ?? "SONGKRAN EDITION",
+    tagline: "Krabi, Phi Phi and Samui. Then Songkran in Phuket: the world's biggest water fight.",
+    vibes: ["SONGKRAN", "PHI PHI", "KOH SAMUI", "KRABI"],
     dates: ahTrip.dates.confirmed ? ahTrip.dates.long : ahTrip.dates.pending.toUpperCase(),
-    datesShort: ahTrip.dates.confirmed ? ahTrip.dates.value : "BY THE FULL MOON",
+    datesShort: ahTrip.dates.confirmed ? ahTrip.dates.value : "APRIL 2027",
     duration: `${ahItinerary.days.length} DAYS`,
     // Not a rupee figure, so the panel labels it PRICE rather than FROM.
     price: ahTrip.price.confirmed ? rupees(ahTrip.price.value) : "ON REQUEST",
     status: { label: "APPLICATIONS OPEN", open: true },
-    // The Thailand page's own hero cut (public/videos/thailand/afterhours).
+    // The Thailand page's own hero cut (public/videos/thailand/songkran, make-songkran-web.js).
     media: {
-      video: { src: "/videos/thailand/afterhours/hero.mp4", srcMobile: "/videos/thailand/afterhours/hero-tall.mp4" },
-      poster: "/videos/thailand/afterhours/hero-poster.jpg",
-      reel: [{ kind: "image", src: "/videos/thailand/afterhours/hero-poster.jpg", focal: "50% 50%" }],
+      video: { src: "/videos/thailand/songkran/hero.mp4", srcMobile: "/videos/thailand/songkran/hero-tall.mp4" },
+      poster: "/videos/thailand/songkran/hero-poster.jpg",
+      reel: [{ kind: "image", src: "/videos/thailand/songkran/hero-poster.jpg", focal: "50% 50%" }],
     },
     theme: {
       bg: "#2b0f1c",

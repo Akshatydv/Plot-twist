@@ -1,17 +1,17 @@
 /**
- * JOURNEY 5 — THAILAND: THE AFTER HOURS CLUB.
- * Phuket → Phi Phi → Krabi → the Full Moon Party on Koh Phangan.
+ * JOURNEY 5 — THAILAND: SONGKRAN EDITION. (Was The After Hours Club.)
+ * Krabi → Phi Phi → Koh Samui → Songkran in Phuket, 9–16 April 2027.
  *
  * Same shape as journey4.ts: this journey renders the "afterhours" variant and
  * ALL of its copy lives in content/afterhours.ts. What is here is what the
  * registry needs, plus a parked hunt so the contract is complete.
  *
  * ─── NOT CONFIRMED ──────────────────────────────────────────────────────────
- * Dates are confirmed: 20–26 January 2027 (keep `seo` in step with
- * `trip.dates` in content/afterhours.ts). No price, no seat count yet.
+ * Dates are confirmed: 9–16 April 2027 (keep `seo` in step with
+ * `trip.dates` in content/afterhours.ts). No price ("request for price"), no seat count.
  *
  * ─── IN THE MENU ───────────────────────────────────────────────────────────
- * Listed in the masthead menu as THAILAND · THE AFTER HOURS CLUB. Remove `nav`
+ * Listed in the masthead menu as THAILAND · SONGKRAN EDITION. Remove `nav`
  * to take it back out (the page stays reachable at /journey/thailand).
  *
  * ─── THE PARKED HUNT ────────────────────────────────────────────────────────
@@ -28,17 +28,17 @@ import type { JourneyConfig } from "./types";
 export const JOURNEY_5: JourneyConfig = {
   id: "JOURNEY 5",
   slug: "thailand",
-  displayName: "Thailand · The After Hours Club",
-  nav: { label: "THAILAND", kicker: "THE AFTER HOURS CLUB" },
+  displayName: "Thailand · Songkran Edition",
+  nav: { label: "THAILAND", kicker: "SONGKRAN EDITION" },
   campaignId: "journey05_launch",
   seo: {
-    title: "Thailand Group Trip: Krabi, Samui, Full Moon, Phi Phi & Phuket | Plot Twist",
+    title: "Songkran 2027 Group Trip: Krabi, Phi Phi, Koh Samui & Phuket | Plot Twist",
     description:
-      "The After Hours Club: seven days from Krabi to Koh Samui and the Full Moon Party on Haad Rin Beach, Koh Phangan, then back to the Andaman for Phi Phi and a last night in Phuket.",
-    destination: "Krabi, Koh Samui, Koh Phangan, Phi Phi & Phuket, Thailand",
-    image: "/photos/home/thailand-krabi.jpg",
-    startDate: "2027-01-20",
-    endDate: "2027-01-26",
+      "Thailand: Songkran Edition, 9–16 April 2027. Krabi, a Phi Phi boat day and Koh Samui, then three days of Songkran, the world's biggest water fight, in Phuket.",
+    destination: "Krabi, Phi Phi, Koh Samui & Phuket, Thailand",
+    image: "/videos/thailand/songkran/hero-poster.jpg",
+    startDate: "2027-04-09",
+    endDate: "2027-04-16",
   },
 
   pageVariant: "afterhours",
@@ -52,7 +52,7 @@ export const JOURNEY_5: JourneyConfig = {
   /** Unused by the afterhours variant (its hero is AfterHero). Kept destination-free. */
   hero: {
     eyebrow: "LIMITED SEATS, AGES 18–30",
-    sideNote: { big: ["FOUR CHAPTERS.", "ONE FULL MOON."], invite: "COME GET CAST." },
+    sideNote: { big: ["FOUR CHAPTERS.", "ONE WATER FIGHT."], invite: "COME GET CAST." },
     photo: {
       src: "/photos/home/thailand-krabi.jpg",
       alt: "A longtail boat on the sand at sunset",
@@ -63,11 +63,11 @@ export const JOURNEY_5: JourneyConfig = {
   story: { frames: [] },
 
   casting: {
-    stamp: "CASTING — THE AFTER HOURS CLUB",
+    stamp: "CASTING — SONGKRAN EDITION",
     photos: [
       { src: "/photos/thailand/days/day-02.jpg", alt: "Islands from the air: cliffs, green and turquoise water", note: "chapter 02" },
       { src: "/photos/home/thailand-krabi.jpg", alt: "A longtail boat at sunset", note: "last light" },
-      { src: "/photos/srilanka/party-beach-bar.jpg", alt: "People dancing on a beach at night", note: "after hours" },
+      { src: "/videos/thailand/songkran/splash-poster.jpg", alt: "Friends splashing each other in a pool", note: "songkran" },
     ],
   },
 
@@ -129,11 +129,11 @@ export const JOURNEY_5: JourneyConfig = {
     { step: "05", kicker: "LAST ONE", reveal: "It used to be called Siam.", note: "you definitely know." },
   ],
 
-  solvedBody: "Thailand. Four chapters and a full moon — and the seats are still open.",
+  solvedBody: "Thailand. Four chapters and the world's biggest water fight — and the seats are still open.",
 
   rewards: {
     pool: REWARD_POOL,
     weightsByClueProgress: DEFAULT_REWARD_WEIGHTS,
-    envelopeMark: "THE AFTER HOURS CLUB",
+    envelopeMark: "SONGKRAN EDITION",
   },
 };

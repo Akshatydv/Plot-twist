@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ahIndex, chapters, credits, finalCta, footage, included, photos, why } from "@/content/afterhours";
+import { ahIndex, chapters, contactLine, credits, finalCta, footage, included, offer, photos, trip, why } from "@/content/afterhours";
 import { PLOT_EVENTS } from "@/lib/analytics";
 import { PlotButton, SectionLabel } from "../Bits";
 import { Focus, Footage, MaskLines, useCalm } from "../bir/Scenery";
-import { Moon } from "./Openers";
+import { WetTitle } from "./Openers";
+import { Bubbles, Drop, Droplets } from "./Water";
 
 /**
  * THE CLOSE — after the film, plainly. Included/excluded side by side, five
@@ -114,19 +115,37 @@ export function Why() {
 export function FinalCta() {
   return (
     <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[var(--ah-night)] px-5 py-24 text-center sm:px-8 lg:px-14">
-      <div className="absolute inset-0 opacity-40">
-        <Footage slot={{ video: footage.crowd.file, image: footage.crowd.file.replace(".mp4", "-poster.jpg"), alt: "A crowd dancing under coloured light" }} />
+      <div className="absolute inset-0 opacity-50">
+        <Footage slot={{ video: footage.splash.file, image: footage.splash.file.replace(".mp4", "-poster.jpg"), alt: "Friends splashing each other in a pool" }} />
       </div>
-      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 40%, rgba(255,46,138,0.22) 0%, rgba(5,4,10,0.75) 55%, #05040a 100%)" }} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 40%, rgba(255,46,138,0.3) 0%, rgba(5,4,10,0.72) 58%, #05040a 100%)" }} />
+      <Bubbles count={20} seed={91} />
+      <Droplets count={18} seed={92} />
       <div className="grain pointer-events-none absolute inset-0" />
       <div className="relative flex flex-col items-center">
-        <Moon className="h-[22vmin] w-[22vmin] max-h-[180px] max-w-[180px]" />
-        <h2 className="mt-12 font-display text-[clamp(2.6rem,9vw,8rem)] uppercase leading-[0.88]">
+        <div className="sk-float w-[12vmin] max-w-[90px]">
+          <Drop className="h-auto w-full" />
+        </div>
+        <h2 className="mt-10 font-display text-[clamp(2.6rem,9vw,8rem)] uppercase leading-[0.88]">
           <MaskLines as="p" lines={[finalCta.headline[0]]} className="text-[var(--ah-bone)]" />
-          <MaskLines as="p" lines={[finalCta.headline[1]]} delay={0.15} lineClassName="ah-neon" />
+          <span className="block">
+            <WetTitle text={finalCta.headline[1]} pink />
+          </span>
         </h2>
         <Focus delay={0.4}>
           <p className="mx-auto mt-6 max-w-[40ch] font-serif text-[clamp(1.2rem,2.8vw,1.8rem)] italic text-[var(--ah-bone)]/85">{finalCta.sub}</p>
+        </Focus>
+        <Focus delay={0.5}>
+          <div className="sk-glass mx-auto mt-8 flex flex-col items-center gap-1 rounded-[18px] px-6 py-4 sm:flex-row sm:gap-4">
+            <span className="rounded-full bg-[var(--ah-pink-hot)] px-3 py-1 font-display text-[1.2rem] tracking-[0.04em] text-white">{offer.short}</span>
+            <span className="text-[0.95rem] text-white/90">{offer.line}</span>
+          </div>
+          <p className="mt-4 text-[11px] font-semibold tracked text-white/70">
+            {trip.dates.long} · {trip.duration.value} ·{" "}
+            <a href={`https://wa.me/${contactLine.whatsapp}?text=${encodeURIComponent(contactLine.pricePrefill)}`} target="_blank" rel="noreferrer" className="text-[var(--ah-pink)] underline underline-offset-4">
+              {trip.price.pending.toUpperCase()} ↗
+            </a>
+          </p>
         </Focus>
         <Focus delay={0.6}>
           <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:gap-8">

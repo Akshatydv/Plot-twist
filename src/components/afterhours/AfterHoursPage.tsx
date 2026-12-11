@@ -5,45 +5,41 @@ import { WhatsATen } from "@/components/WhatsATen";
 import { ahIndex, cast, contactLine } from "@/content/afterhours";
 import { Calm } from "../bir/Scenery";
 import { AfterHero, Premise } from "./Hero";
-import { ChapterFullMoon, ChapterKrabi, ChapterPhiPhi, ChapterPhuket } from "./Chapters";
+import { ChapterKrabi, ChapterPhiPhi, ChapterSamui, ChapterSongkran } from "./Chapters";
+import { OfferRibbon, SplashLayer } from "./Water";
 import { Itinerary } from "./Itinerary";
 import { FinalCta, Included, PhotoCredits, Why } from "./Close";
 import { ChapterNav, StickyCta } from "./Chrome";
 
 /**
- * THAILAND — THE AFTER HOURS CLUB. Journey 5.
+ * THAILAND — SONGKRAN EDITION. Journey 5. (Was The After Hours Club; the
+ * component and folder keep that name so the routing doesn't change.)
  *
- * Sri Lanka's ambition, a third of its length. Design and the reasons behind
- * it: docs/thailand-after-hours-design.md.
+ * ─── THE RHYTHM: AN ENTRANCE INTO A WATER FESTIVAL ───────────────────────────
  *
- * ─── THE RHYTHM ─────────────────────────────────────────────────────────────
+ *   hero (the film, water on the lens, the countdown) → the offer ribbon
+ *   → premise (four worlds)
+ *   → 01 THE FIRST DROP → dusk        KRABI      9–10 Apr
+ *   → 02 GO UNDER → white/caustics    PHI PHI    10 Apr
+ *   → 03 WISH YOU WERE HERE → pink    KOH SAMUI  11–12 Apr
+ *   → 04 THE SPLASH → hot pink        SONGKRAN   13–15 Apr, Phuket
+ *   → the deck of eight days → included, why → cast → final → form
  *
- *   dusk (hero) → ink (premise + the four doors)
- *   → 01 ember → SUN opens → cream/coral       PHUKET        golden hour
- *   → 02 cream → TIDE rises → foam/lagoon      PHI PHI       full sun
- *   → 03 jungle → CLIFFS part → jungle/stone   KRABI         last light
- *   → 04 dusk → MOON rises, NEON on → black    FULL MOON     after hours
- *   → paper (the week, on one screen) → ink (included, why)
- *   → night (cast) → moon (final) → form
- *
- * Each chapter is one transition and one screen of content. The itinerary is
- * never spread across the chapters: it lives once, in full, in The Week.
- *
- * ─── SHARED, AND UNCHANGED ──────────────────────────────────────────────────
- * Casting board, application form, footer and tea cup are the components
- * every journey runs, in their `night` tone. Nothing shared was edited.
+ * Tap anywhere and it splashes (SplashLayer). All water effects live in
+ * Water.tsx; every one is still under reduced motion.
  */
 export function AfterHoursPage() {
   return (
     <Calm>
       <main className="ah relative overflow-x-clip">
         <AfterHero />
+        <OfferRibbon />
         <Premise />
 
-        <ChapterPhuket />
-        <ChapterPhiPhi />
         <ChapterKrabi />
-        <ChapterFullMoon />
+        <ChapterPhiPhi />
+        <ChapterSamui />
+        <ChapterSongkran />
 
         <Itinerary />
         <Included />
@@ -56,6 +52,7 @@ export function AfterHoursPage() {
 
         <ChapterNav />
         <StickyCta />
+        <SplashLayer />
       </main>
 
       <ContactTeaCup whatsappNumber={contactLine.whatsapp} prefill={contactLine.prefill} />

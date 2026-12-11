@@ -6,20 +6,20 @@ import { ahIndex, itinerary, week, type DayGround, type ItineraryDay } from "@/c
 import { SectionLabel } from "../Bits";
 import { Focus, Footage, MaskLines, useCalm } from "../bir/Scenery";
 import { RouteMap } from "./Week";
-import { Moon } from "./Openers";
+import { Drop } from "./Water";
 
 /**
- * 03 · THE ITINERARY — the seven days (20th to 26th) as a deck of cards.
+ * 03 · THE ITINERARY — the eight days (9th to 16th April) as a deck of cards.
  *
  * The header is the fifteen-second version: the route map, four numbers, and
- * a strip of seven day tiles you can tap to jump. Then the deck: one card per
+ * a strip of eight day tiles you can tap to jump. Then the deck: one card per
  * day, each pinned under the last so they stack as you scroll, the ones
  * behind sinking back a little. Every card wears its place's ground (dusk
- * Krabi, soft-pink Samui, black Full Moon, white Phi Phi, pink Phuket), so
+ * Krabi, white Phi Phi, soft-pink Samui, hot-pink Songkran, pink Phuket), so
  * the colour alone tells you where you are in the week.
  *
  * Only the card in front plays its clip; the ones underneath show their
- * still, so seven cards never mean seven decoders. Under reduced motion the
+ * still, so eight cards never mean eight decoders. Under reduced motion the
  * cards still stack (that's layout, not animation) but nothing scales.
  */
 
@@ -29,7 +29,7 @@ const GROUNDS: Record<DayGround, Ground> = {
   phiphi: { bg: "#ffffff", fg: "var(--ah-dusk)", accent: "var(--ah-pink)", muted: "rgba(43,15,28,0.68)", rule: "rgba(43,15,28,0.14)" },
   krabi: { bg: "var(--ah-dusk)", fg: "#ffffff", accent: "var(--ah-pink)", muted: "rgba(255,255,255,0.7)", rule: "rgba(255,255,255,0.16)" },
   samui: { bg: "var(--ah-pink-soft)", fg: "var(--ah-dusk)", accent: "var(--ah-pink-deep)", muted: "rgba(43,15,28,0.7)", rule: "rgba(43,15,28,0.16)" },
-  fullmoon: { bg: "#07040a", fg: "#ffffff", accent: "var(--ah-pink-hot)", muted: "rgba(255,255,255,0.68)", rule: "rgba(255,255,255,0.14)" },
+  songkran: { bg: "var(--ah-pink-hot)", fg: "#ffffff", accent: "var(--ah-dusk)", muted: "rgba(255,255,255,0.85)", rule: "rgba(255,255,255,0.3)" },
 };
 const MOVE_ICON = { ferry: "⛴", boat: "⛵", road: "⟶", flight: "✈" } as const;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -70,8 +70,8 @@ function DayCard({ d, i, total, progress, live }: { d: ItineraryDay; i: number; 
           </span>
           <span className="absolute bottom-3 right-4 rotate-[-3deg] font-hand text-[clamp(1.15rem,2.6vw,1.6rem)] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] sm:bottom-5 sm:right-6">{d.scribble}</span>
           {d.peak && (
-            <div className="absolute right-5 top-5 sm:right-8 sm:top-8">
-              <Moon className="h-12 w-12 sm:h-16 sm:w-16" />
+            <div className="sk-float absolute right-5 top-5 w-10 sm:right-8 sm:top-8 sm:w-14">
+              <Drop className="h-auto w-full" />
             </div>
           )}
         </div>
@@ -95,8 +95,7 @@ function DayCard({ d, i, total, progress, live }: { d: ItineraryDay; i: number; 
             {ord(d.date)} · {d.where}
           </p>
           <h3
-            className={`mt-1.5 font-display uppercase leading-[0.88] tracking-[0.005em] ${d.peak ? "ah-neon text-[clamp(2.1rem,6.4vw,4.4rem)]" : "text-[clamp(2.1rem,6.4vw,4.6rem)]"}`}
-            style={d.peak ? { ["--glow" as string]: "var(--ah-pink-hot)" } : undefined}
+            className="mt-1.5 font-display uppercase leading-[0.88] tracking-[0.005em] text-[clamp(2.1rem,6.4vw,4.6rem)]"
           >
             {d.title}
           </h3>
@@ -153,7 +152,7 @@ export function Itinerary() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionLabel index={ahIndex("week")} label={itinerary.kicker} color="#ffffff" />
             <span className="inline-flex -rotate-2 items-center border-2 border-[var(--ah-pink)] px-3 py-1 text-[10px] font-semibold tracked text-[var(--ah-pink)]">
-              {week.confirmed ? `${itinerary.days[0].date}${ord(itinerary.days[0].date)} → ${itinerary.days[itinerary.days.length - 1].date}${ord(itinerary.days[itinerary.days.length - 1].date)}` : "DRAFT ROUTE"}
+              {week.confirmed ? `${itinerary.days[0].date}${ord(itinerary.days[0].date)} → ${itinerary.days[itinerary.days.length - 1].date}${ord(itinerary.days[itinerary.days.length - 1].date)} APRIL 2027` : "DRAFT ROUTE"}
             </span>
           </div>
 
@@ -186,7 +185,7 @@ export function Itinerary() {
                 ))}
               </dl>
 
-              {/* seven tiles: the whole trip, tap to jump */}
+              {/* eight tiles: the whole trip, tap to jump */}
               <ol className="mt-8 grid grid-cols-4 gap-1.5 sm:gap-2" aria-label="Jump to a day">
                 {days.map((d, i) => {
                   const g = GROUNDS[d.ground];
@@ -212,7 +211,7 @@ export function Itinerary() {
                           {d.short}
                         </span>
                         {d.move && !d.peak && <span aria-hidden className="absolute right-2 top-2 text-[11px] leading-none" style={{ color: g.accent }}>{MOVE_ICON[d.move.mode]}</span>}
-                        {d.peak && <span aria-hidden className="absolute right-2 top-2 h-3 w-3 rounded-full bg-white shadow-[0_0_10px_3px_rgba(255,46,138,0.8)]" />}
+                        {d.peak && <Drop className="absolute right-2 top-2 h-auto w-3" glow={false} />}
                       </button>
                     </motion.li>
                   );

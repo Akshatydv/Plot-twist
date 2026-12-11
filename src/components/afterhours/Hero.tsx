@@ -3,14 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { brand } from "@/content/site";
-import { ahIndex, chapters, hero, premise, trip } from "@/content/afterhours";
+import { ahIndex, chapters, contactLine, hero, offer, premise, trip } from "@/content/afterhours";
 import { PLOT_EVENTS, track } from "@/lib/analytics";
 import { JourneyMenu } from "../JourneyMenu";
 import { SectionLabel, Note } from "../Bits";
 import { Focus, Footage, MaskLines, useCalm } from "../bir/Scenery";
+import { WetTitle } from "./Openers";
+import { Countdown, Droplets, Wave } from "./Water";
 
 /**
- * 00 · THE HERO — a film of Thailand, the title, one button.
+ * 00 · THE HERO — a film of Songkran and the islands, water on the lens, the
+ * title, the countdown, the offer.
  *
  * The film is a 20-second cut of Thailand (longtails between limestone,
  * Railay from the air, the water, the pool, sunrise, the night) in two cuts:
@@ -73,6 +76,7 @@ export function AfterHero() {
           className="pointer-events-none absolute inset-0"
           style={{ background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.3) 42%, rgba(0,0,0,0) 65%), linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 22%)" }}
         />
+        <Droplets count={22} seed={5} />
         <div className="grain pointer-events-none absolute inset-0" />
         {!reduce && <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: dark }} />}
 
@@ -86,6 +90,18 @@ export function AfterHero() {
           </header>
 
           <div className="mt-auto">
+            <motion.a
+              href="#apply"
+              onClick={() => track(PLOT_EVENTS.requestInvite)}
+              className="sk-glass mb-5 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[10px] font-semibold tracked text-white sm:text-[11px]"
+              initial={reduce ? false : { opacity: 0, y: -10, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.8, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="whitespace-nowrap rounded-full bg-[var(--ah-pink-hot)] px-2.5 py-1 text-white">{offer.short}</span>
+              <span className="whitespace-nowrap sm:hidden">FIRST 10 ONLY</span>
+              <span className="hidden whitespace-nowrap sm:inline">FIRST 10 PRE-REGISTRATIONS</span>
+            </motion.a>
             <motion.p
               className="text-[10px] font-semibold tracked text-[var(--ah-pink)] sm:text-[11px]"
               initial={reduce ? false : { opacity: 0, y: 14 }}
@@ -118,7 +134,7 @@ export function AfterHero() {
                       animate={{ y: "0%" }}
                       transition={{ duration: 1.1, delay: 0.4 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      {line}
+                      <WetTitle text={line} pink={i === 1} drips={i === 0 ? [{ at: 9, h: 0.26, d: 4.2 }, { at: 47, h: 0.42, d: 5.4 }, { at: 83, h: 0.2, d: 3.6 }] : [{ at: 30, h: 0.3, d: 4.8 }, { at: 72, h: 0.22, d: 4 }]} />
                     </motion.span>
                   </span>
                 ))}
@@ -163,21 +179,38 @@ export function AfterHero() {
               </div>
 
               {/* only what is decided; the rest says what it waits on */}
-              <dl className="flex items-stretch gap-5 border-l border-[var(--ah-bone)]/30 pl-5 pr-20 xl:ml-2 xl:pr-0">
-                <div>
+              <dl className="flex items-stretch gap-3.5 border-l border-[var(--ah-bone)]/30 pl-4 pr-14 sm:gap-5 sm:pl-5 sm:pr-20 xl:ml-2 xl:pr-0">
+                <div className="hidden sm:block">
                   <dt className="text-[9px] tracked text-[var(--ah-bone)]/55">ROUTE</dt>
-                  <dd className="mt-1 font-display text-[clamp(1rem,2vw,1.3rem)] tracking-[0.03em] text-[var(--ah-bone)]">
+                  <dd className="mt-1 whitespace-nowrap font-display text-[clamp(0.85rem,2vw,1.3rem)] tracking-[0.03em] text-[var(--ah-bone)]">
                     {trip.route[0]} → {trip.route[trip.route.length - 1]}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[9px] tracked text-[var(--ah-bone)]/55">WHEN</dt>
-                  <dd className="mt-1 font-display text-[clamp(1rem,2vw,1.3rem)] tracking-[0.03em] text-[var(--ah-pink)]">{trip.dates.confirmed ? trip.dates.value : trip.dates.pending}</dd>
+                  <dd className="mt-1 whitespace-nowrap font-display text-[clamp(0.85rem,2vw,1.3rem)] tracking-[0.03em] text-[var(--ah-pink)]">{trip.dates.confirmed ? trip.dates.value : trip.dates.pending}</dd>
+                </div>
+                <div>
+                  <dt className="text-[9px] tracked text-[var(--ah-bone)]/55">PRICE</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={`https://wa.me/${contactLine.whatsapp}?text=${encodeURIComponent(contactLine.pricePrefill)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="whitespace-nowrap font-display text-[clamp(0.85rem,2vw,1.3rem)] tracking-[0.03em] text-[var(--ah-bone)] underline decoration-[var(--ah-pink)] decoration-2 underline-offset-4 hover:text-[var(--ah-pink)]"
+                    >
+                      {trip.price.confirmed ? trip.price.value : trip.price.pending.toUpperCase()} ↗
+                    </a>
+                  </dd>
                 </div>
               </dl>
+              <Countdown label={hero.countdown} className="hidden xl:block" />
             </motion.div>
           </div>
         </motion.div>
+        <div className="absolute inset-x-0 bottom-0 z-10">
+          <Wave fill="#0d0709" back="rgba(255,79,135,0.45)" />
+        </div>
       </div>
     </section>
   );
@@ -197,10 +230,10 @@ export function AfterHero() {
  * from one to the next written on the join.
  */
 const FAN = [
-  { r: -9, x: "-4%", y: "8%", z: 1, label: "golden hour" },
-  { r: 4, x: "30%", y: "0%", z: 2, label: "full sun" },
-  { r: -3, x: "6%", y: "46%", z: 3, label: "last light" },
-  { r: 8, x: "40%", y: "40%", z: 4, label: "after hours" },
+  { r: -9, x: "-4%", y: "8%", z: 1, label: "first drop" },
+  { r: 4, x: "30%", y: "0%", z: 2, label: "clear water" },
+  { r: -3, x: "6%", y: "46%", z: 3, label: "warm-up" },
+  { r: 8, x: "40%", y: "40%", z: 4, label: "full soak" },
 ] as const;
 
 function WorldFan() {
@@ -227,7 +260,7 @@ function WorldFan() {
                 <Footage slot={c.opener} still sizes="(min-width:1024px) 16vw, 30vw" />
               </div>
               <span className="absolute bottom-1 left-2.5 font-hand text-[0.95rem] leading-none sm:bottom-2 sm:text-[1.2rem]" style={{ color: c.mark === "#FFFFFF" ? "var(--ah-pink)" : c.mark }}>
-                {c.name.replace("THE ", "").toLowerCase()} · {f.label}
+                {c.name.toLowerCase()} · {f.label}
               </span>
             </div>
           </motion.div>
@@ -244,7 +277,7 @@ export function Premise() {
       {/* a pink glow behind the fan, and the trip's name, huge and faint */}
       <div aria-hidden className="pointer-events-none absolute -right-[20%] top-[4%] h-[70vmax] w-[70vmax] rounded-full" style={{ background: "radial-gradient(circle, rgba(255,79,135,0.28) 0%, rgba(255,79,135,0.08) 40%, rgba(13,7,9,0) 70%)" }} />
       <div aria-hidden className="pointer-events-none absolute -left-[3vw] top-[38%] select-none whitespace-nowrap font-display text-[34vw] leading-none text-white/[0.03] lg:top-[30%] lg:text-[22vw]">
-        THAILAND
+        SONGKRAN
       </div>
       <div className="grain pointer-events-none absolute inset-0" />
 
@@ -261,6 +294,7 @@ export function Premise() {
                 {premise.scribble}
               </Note>
             </div>
+            <Countdown label={hero.countdown} className="mt-10 xl:hidden" />
           </div>
           <WorldFan />
         </div>
@@ -282,7 +316,7 @@ export function Premise() {
                 <span aria-hidden className="absolute inset-x-0 top-0 h-[4px] origin-left transition-transform duration-500 group-hover:scale-y-[2]" style={{ background: c.tone }} />
                 <span className="font-display text-[1.8rem] leading-none text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">{c.n}</span>
                 <span className="mt-auto font-display text-[clamp(1.5rem,3.4vw,2.4rem)] leading-[0.92] text-white">{c.name}</span>
-                <span className="mt-2 text-[9px] font-semibold tracked text-[var(--ah-pink-soft)] sm:text-[10px]">{c.light}</span>
+                <span className="mt-2 text-[9px] font-semibold tracked text-[var(--ah-pink-soft)] sm:text-[10px]">{c.when} · {c.light}</span>
                 <span className="mt-1 hidden text-[0.85rem] text-white/70 sm:block">{c.mood}</span>
                 <span aria-hidden className="absolute bottom-4 right-4 text-white/0 transition-all duration-500 group-hover:text-white sm:bottom-6 sm:right-6">↓</span>
               </a>

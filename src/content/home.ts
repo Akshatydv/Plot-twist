@@ -200,7 +200,7 @@ export const SHOW_REVIEWS_ON_HOME = false;
 
 export const homeMeta = {
   title: "Plot Twist — Travel Differently.",
-  description: "Curated group trips. The Sri Lanka New Year takeover, 29 Dec – 4 Jan, and Thailand: The After Hours Club, by the full moon. Pick a plot.",
+  description: "Curated group trips. The Sri Lanka New Year takeover, 29 Dec – 4 Jan, and Thailand: Songkran Edition, 9–16 April. Pick a plot.",
 } as const;
 
 export const nav = {
