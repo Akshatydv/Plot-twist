@@ -29,5 +29,7 @@ export const JOURNEY_GOA_OPENER: JourneyConfig = {
     destination: "Goa, India",
   },
   pageVariant: "goaopener",
+  // Retired 12 Dec 2026: its page now carries the January dates, so /journey/goa-season-opener redirects to /journey/goa-january.
+  retired: true,
   storageKey: "plottwist.plot.goaopener.v1",
 };

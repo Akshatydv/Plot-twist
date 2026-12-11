@@ -61,6 +61,7 @@ const JOURNEY_COLOURS: Record<string, { accent: string; deep: string }> = {
   "JOURNEY 3": { accent: "#b98cff", deep: "#7a3fe0" }, // Thailand / EDC — the festival violet
   "JOURNEY 4": { accent: "#3fd0bf", deep: "#0b7f74" }, // Sri Lanka — lagoon
   "JOURNEY 5": { accent: "#ff4f87", deep: "#c81e5a" }, // Thailand · The After Hours Club — pink
+  "GOA-JAN-2027": { accent: "#ff7a3d", deep: "#c9561f" }, // Goa · January
   "GOA-SEASON-OPENER": { accent: "#ff7a3d", deep: "#c9561f" }, // Goa · Season Opener — sunset orange
   BALI: { accent: SUNSET_ON_DARK, deep: SUNSET },
 };

@@ -8,7 +8,7 @@ import { JourneyMenu } from "../JourneyMenu";
 import { SunsetBackdrop } from "../SunsetBackdrop";
 import { Note, PlotButton } from "../Bits";
 import { MarkerUnderline } from "../Brush";
-import { GoaSwitcher } from "../goaopener/GoaEditions";
+// import { GoaSwitcher } from "../goaopener/GoaEditions";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -145,7 +145,7 @@ export function GoaHero() {
             reading as a scrapbook aside instead of another data point.
           */}
           <motion.div {...inFrom(0.78)}>
-            <GoaSwitcher current="opener" />
+            {/* One Goa date on sale (23–26 Jan), so no date picker. Bring it back with <GoaSwitcher current="opener" /> when there are two. */}
           </motion.div>
 
           <motion.div className="relative mt-8 max-w-[30rem]" {...inFrom(0.82)}>

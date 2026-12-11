@@ -29,7 +29,8 @@ const GUIDES: typeof edcAloneGuide[] = []; // the EDC guides are off the sitemap
  * one field here that is supposed to mean something.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const journeys = JOURNEYS.filter((j) => !j.retired).map((j) => ({
+  // goa-new-years redirects to goa-january (next.config.ts), so it is left off while that redirect stands.
+  const journeys = JOURNEYS.filter((j) => !j.retired && j.slug !== "goa-new-years").map((j) => ({
     url: journeyOwnsRoot(j) ? SITE_URL : `${SITE_URL}/journey/${j.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

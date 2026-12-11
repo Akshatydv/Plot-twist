@@ -68,7 +68,7 @@ export function goaIndex(key: GoaSectionKey): string {
  */
 export const GOA = {
   destination: "GOA",
-  when: "18–21 DEC 2026",
+  when: "23–26 JAN 2027",
   days: "4 DAYS",
   cast: "16 PEOPLE",
   split: "8 GIRLS + 8 GUYS",
@@ -255,7 +255,7 @@ export type Chapter = {
 export const chapters: Chapter[] = [
   {
     id: "bollywood",
-    day: "FRIDAY",
+    day: "SATURDAY",
     index: "01",
     title: "BOLLYWOOD AFTER DARK",
     titleLines: ["BOLLYWOOD", "AFTER DARK"],
@@ -290,7 +290,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "flamingo",
-    day: "SATURDAY",
+    day: "SUNDAY",
     index: "02",
     title: "WHITE FLAMINGO",
     titleLines: ["WHITE", "FLAMINGO"],
@@ -327,7 +327,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "lost",
-    day: "SUNDAY",
+    day: "MONDAY",
     index: "03",
     title: "LOST IN GOA",
     titleLines: ["LOST", "IN GOA"],
@@ -362,14 +362,14 @@ export const chapters: Chapter[] = [
   },
   {
     id: "hangover",
-    day: "MONDAY",
+    day: "TUESDAY",
     index: "04",
     title: "THE HANGOVER CLUB",
     titleLines: ["THE HANGOVER", "CLUB"],
     tagline: "Nobody's ready to leave.",
     body: [
       "Coffee. Pool. Beach air. Brunch. One last slow morning before reality starts calling.",
-      "After three days of doing the absolute most, Monday is deliberately easy.",
+      "After three days of doing the absolute most, Tuesday is deliberately easy.",
       "No alarms. No rushing. Just sixteen people soaking up the last few hours of Goa together.",
     ],
     // The two closing exchanges — "leaving.", then "same people next time? /
@@ -521,8 +521,8 @@ export const homeBase = {
   statement: "WHEREVER WE STAY, IT HAS TO PASS THE VIBE CHECK.",
   /** Mandatory. Understated, never hidden. */
   disclaimer:
-    "Properties shown are representative. Your stay will be at one of our handpicked Goa properties, subject to availability.",
-  stamp: "HANDPICKED · SUBJECT TO AVAILABILITY",
+    "Photos shown are representative. Your stay is a luxury villa in Goa; the details are shared once you're in.",
+  stamp: "A LUXURY VILLA · DETAILS ONCE YOU'RE IN",
   /** Commentary, not a facilities list — see the note above. */
   annotations: [
     "vibe check? passed.",
@@ -589,10 +589,11 @@ export const homeBase = {
  * commitment to anyone holding one and should be a deliberate decision rather
  * than an inherited default.
  */
+// 23–26 Jan 2027: ₹15,999 per person for the first 5 seats (confirmed 11 Dec 2026, on the January poster).
 export const price = {
-  confirmed: false,
-  amount: "",
-  note: "Flights, alcohol and personal spends aren't in it.",
+  confirmed: true,
+  amount: "₹15,999",
+  note: "Per person, for the first 5 seats. Flights, alcohol and personal spends aren't in it.",
   pending: "ON REQUEST",
   pendingNote: "Request your invite and we'll send you the price.",
 } as const;
@@ -608,7 +609,7 @@ export const price = {
 export const inclusions = {
   confirmed: true,
   included: [
-    "3 nights at a handpicked luxury property",
+    "3 nights at a luxury villa",
     "Breakfast every day",
     "One hosted lunch",
     "White Flamingo yacht party",
@@ -649,7 +650,7 @@ export const facts = {
    */
   basics: [
     { k: "WHERE", v: "Goa" },
-    { k: "WHEN", v: "18–21 Dec 2026" },
+    { k: "WHEN", v: "23–26 Jan 2027" },
     { k: "HOW LONG", v: "4 days · 3 nights" },
     { k: "THE CAST", v: "16 people" },
     { k: "THE SPLIT", v: "8 girls + 8 guys" },
@@ -706,7 +707,7 @@ export const finePrint = {
     },
     {
       k: "HANDPICKED STAYS",
-      v: "Whichever property availability lands on, it has to pass the same vibe check.",
+      v: "A luxury villa, and it still had to pass the vibe check.",
       accent: "#00A9C7",
     },
     {
@@ -812,7 +813,7 @@ export const howItWorks = {
   steps: [
     { n: "01", t: "REQUEST YOUR INVITE", d: "Under five minutes. Be honest — it’s more interesting." },
     { n: "02", t: "GET SELECTED", d: "A real person reads it. Shortlisted means a real conversation." },
-    { n: "03", t: "GET ON THE PLOT", d: "Goa. 18–21 December. Fifteen strangers." },
+    { n: "03", t: "GET ON THE PLOT", d: "Goa. 23–26 January. Fifteen strangers." },
   ],
 } as const;
 

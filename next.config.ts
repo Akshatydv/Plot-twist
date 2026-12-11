@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
     return [
       // Journeys are named, never numbered. Every numbered URL the site has ever
       // had lands on the named one in a single hop.
+      // Goa: January (23–26 Jan 2027) is the Goa trip on sale. New Year's and the 18–21 Dec page send people there. Temporary, so undoing is deleting these two lines.
+      { source: "/journey/goa-new-years", destination: "/journey/goa-january", permanent: false },
+      { source: "/journey/goa-season-opener", destination: "/journey/goa-january", permanent: false },
       { source: "/journey/00", destination: "/journey/goa-new-years", permanent: true },
       { source: "/journey/1", destination: "/journey/goa-new-years", permanent: true },
       { source: "/journey/03", destination: "/journey/bir-barot", permanent: true },

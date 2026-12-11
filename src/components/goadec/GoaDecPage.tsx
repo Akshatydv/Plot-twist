@@ -15,7 +15,7 @@ import { TheFinePrint } from "./TheFinePrint";
 import { TheFacts } from "./TheFacts";
 import { FinalBeat } from "./FinalBeat";
 import { TripWall } from "@/components/TripWall";
-import { GoaStrip } from "@/components/goaopener/GoaEditions";
+// import { GoaStrip } from "@/components/goaopener/GoaEditions";
 
 /**
  * THE REVEAL PAGE — Journey 00, Goa.
@@ -52,7 +52,7 @@ export function GoaDecPage() {
 
         <div className="relative -mt-4 overflow-hidden">
           <Ticker
-            items={["GOA · 18–21 DEC", "16 SEATS. NO FILLERS.", "10/10s ONLY", "DO IT FOR THE PLOT"]}
+            items={["GOA · 23–26 JAN", "16 SEATS. NO FILLERS.", "10/10s ONLY", "DO IT FOR THE PLOT"]}
             bg="#FF4F87"
             fg="#FFF1DC"
             rotate={-1.6}
@@ -94,7 +94,7 @@ export function GoaDecPage() {
 
         <div className="relative -mt-4 overflow-hidden">
           <Ticker
-            items={["4 DAYS", "16 PEOPLE", "8 GIRLS + 8 GUYS", "18–21 DEC 2026", "APPLICATIONS ARE READ BY HUMANS"]}
+            items={["4 DAYS", "16 PEOPLE", "8 GIRLS + 8 GUYS", "23–26 JAN 2027", "APPLICATIONS ARE READ BY HUMANS"]}
             bg="#1A0D0A"
             fg="#FFF1DC"
             rotate={1.4}
@@ -115,7 +115,7 @@ export function GoaDecPage() {
         <TheFinePrint />
 
         <FinalBeat />
-        <GoaStrip current="opener" />
+        {/* GoaStrip (Goa, two ways) hidden: January is the only Goa departure on sale. */}
         <ApplicationForm index={goaIndex("application")} />
         <Footer />
       </main>
