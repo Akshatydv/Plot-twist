@@ -118,7 +118,7 @@ export function DropDoor({ c }: { c: Chapter }) {
 
   return (
     <section ref={ref} aria-label={`Chapter ${c.n}: ${c.name}`} className="relative h-[300svh]">
-      <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: "radial-gradient(80% 60% at 50% 55%, #3a1226 0%, #0d0709 70%)" }}>
+      <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: "radial-gradient(80% 60% at 50% 55%, #0a4f66 0%, #051e29 55%, #0d0709 100%)" }}>
         {/* Krabi, seen through the widening ripple */}
         <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
           <motion.div className="absolute inset-0" style={{ scale: worldS }}>
@@ -135,7 +135,7 @@ export function DropDoor({ c }: { c: Chapter }) {
             <motion.span
               key={i}
               className="absolute h-[36vmin] w-[36vmin] rounded-full border-2 border-white/80"
-              style={{ scale: s, opacity: ringO[i], boxShadow: "0 0 30px rgba(255,79,135,0.6), inset 0 0 24px rgba(255,79,135,0.45)" }}
+              style={{ scale: s, opacity: ringO[i], boxShadow: "0 0 30px rgba(34,184,204,0.7), inset 0 0 24px rgba(34,184,204,0.5)" }}
             />
           ))}
         </div>
@@ -217,9 +217,9 @@ export function DiveDoor({ c, leaving }: { c: Chapter; leaving: Chapter }) {
           <motion.div className="absolute inset-0" style={{ y: surfaceY }}>
             {/* the surface line, a wave catching the light */}
             <svg aria-hidden viewBox="0 0 900 60" preserveAspectRatio="none" className="sk-wave-a absolute -top-[38px] left-0 h-[40px] w-[200%]">
-              <path d="M0 30 C 150 0 300 60 450 30 S 750 0 900 30 V 60 H 0 Z" fill="rgba(255,214,228,0.92)" />
+              <path d="M0 30 C 150 0 300 60 450 30 S 750 0 900 30 V 60 H 0 Z" fill="rgba(201,244,246,0.92)" />
             </svg>
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(255,214,228,0.92) 0%, rgba(255,79,135,0.88) 30%, #c81e5a 70%, #2b0f1c 100%)" }} />
+            <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(201,244,246,0.94) 0%, rgba(34,184,204,0.92) 26%, #0a6f8d 62%, #053a4d 100%)" }} />
             <motion.div className="absolute inset-0" style={{ opacity: underO }}>
               <Caustics opacity={0.9} />
               {/* god rays from the surface */}
@@ -228,7 +228,7 @@ export function DiveDoor({ c, leaving }: { c: Chapter; leaving: Chapter }) {
             </motion.div>
             <motion.div className="absolute inset-x-5 top-1/2 -translate-y-1/2 text-center" style={{ opacity: underTextO, scale: underTextS }}>
               <p className="text-[10px] font-semibold tracked text-white/80 sm:text-[11px]">CHAPTER {c.n} · {c.light}</p>
-              <p className="mt-4 font-serif text-[clamp(2.4rem,8vw,6.4rem)] italic leading-[0.95] text-white [text-shadow:0_6px_40px_rgba(43,15,28,0.4)]">
+              <p className="mt-4 font-serif text-[clamp(2.4rem,8vw,6.4rem)] italic leading-[0.95] text-white [text-shadow:0_6px_40px_rgba(5,58,77,0.5)]">
                 water you can
                 <br />
                 see through.
@@ -333,9 +333,9 @@ function SplashWall() {
       <defs>
         <linearGradient id="sk-wall" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.25" stopColor="#ffd6e4" />
-          <stop offset="0.6" stopColor="#ff4f87" />
-          <stop offset="1" stopColor="#ff2e8a" />
+          <stop offset="0.22" stopColor="#c9f4f6" />
+          <stop offset="0.55" stopColor="#22b8cc" />
+          <stop offset="1" stopColor="#0a6f8d" />
         </linearGradient>
       </defs>
       <path
@@ -386,7 +386,7 @@ export function SplashDoor({ c, leaving }: { c: Chapter; leaving: Chapter }) {
     return (
       <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center">
         <Footage slot={c.opener} />
-        <div className="absolute inset-0 bg-[var(--ah-pink-hot)]/55" />
+        <div className="absolute inset-0 bg-[var(--sk-sea)]/55" />
         <h2 className="relative font-display text-[clamp(4rem,20vw,16rem)] leading-[0.8] text-white">{c.title.join("")}</h2>
         <p className="relative mt-5 text-[11px] font-semibold tracked text-white">{c.place}</p>
       </section>
@@ -395,7 +395,7 @@ export function SplashDoor({ c, leaving }: { c: Chapter; leaving: Chapter }) {
 
   return (
     <section ref={ref} aria-label={`Chapter ${c.n}: ${c.name}`} className="relative h-[300svh]">
-      <motion.div className="sticky top-0 h-[100svh] overflow-hidden bg-[var(--ah-pink-hot)]" style={{ x: shake }}>
+      <motion.div className="sticky top-0 h-[100svh] overflow-hidden bg-[var(--sk-sea)]" style={{ x: shake }}>
         {/* the calm */}
         <motion.div className="absolute inset-0" style={{ scale: calmS }}>
           <Footage slot={leaving.frames[1]} mounted />
@@ -414,7 +414,7 @@ export function SplashDoor({ c, leaving }: { c: Chapter; leaving: Chapter }) {
           <motion.div className="absolute inset-0" style={{ scale: fightS }}>
             <Footage slot={c.opener} />
           </motion.div>
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(255,46,138,0.35) 0%, rgba(43,15,28,0.1) 40%, rgba(43,15,28,0.85) 100%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(10,111,141,0.45) 0%, rgba(5,58,77,0.05) 40%, rgba(5,30,41,0.88) 100%)" }} />
           <Droplets count={16} seed={51} />
         </motion.div>
 

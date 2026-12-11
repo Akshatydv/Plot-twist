@@ -102,6 +102,12 @@ export const trip = {
   price: { confirmed: false, value: "", pending: "Request for price" },
 } as const;
 
+/**
+ * Pre-registration happens on WhatsApp: every PRE-REGISTER button opens the
+ * Thailand line with this message filled in.
+ */
+export const preRegisterHref = `https://wa.me/917065555549?text=${encodeURIComponent("Hey Plot Twist 💦 I want to pre-register for Thailand: Songkran Edition (9–16 April). Am I in the first 10 for the ₹5,000 off?")}`;
+
 /** The launch offer. Shown in the hero, on the ribbon, the sticky bar and the final frame. */
 export const offer = {
   short: "FLAT ₹5,000 OFF",
@@ -128,7 +134,7 @@ export const hero = {
   country: "THAILAND",
   title: ["SONGKRAN", "EDITION"] as const,
   line: "Krabi, Phi Phi and Koh Samui first. Then three days of Songkran in Phuket, where the whole island is one water fight.",
-  cta: { label: "PRE-REGISTER", href: "#apply" },
+  cta: { label: "PRE-REGISTER", href: preRegisterHref },
   secondary: { label: "THE 8 DAYS", href: "#week" },
   countdown: "THE WATER FIGHT STARTS IN",
   /**
@@ -497,14 +503,14 @@ export const cast = {
 export const finalCta = {
   headline: ["NOBODY STAYS DRY.", "NOBODY WANTS TO."] as const,
   sub: "Four chapters, one crew, three days of the world's biggest water fight. Seats are cast, not sold.",
-  primary: { label: "PRE-REGISTER", href: "#apply" },
+  primary: { label: "PRE-REGISTER", href: preRegisterHref },
   secondary: { label: "BACK TO THE START", href: "#top" },
 } as const;
 
 export const sticky = {
   label: "PRE-REGISTER",
   short: "I'M IN",
-  href: "#apply",
+  href: preRegisterHref,
   meta: "THAILAND · SONGKRAN EDITION",
   line: "9–16 Apr · first 10 get ₹5,000 off",
 } as const;

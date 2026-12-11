@@ -52,6 +52,8 @@ export type World = {
   followHref: string;
   /** The big name on the world's own panel. */
   name: string;
+  /** A second line under the name on the panel, e.g. the edition. */
+  subname?: string;
   /**
    * What the trip is CALLED in lists — the hero's "where to?" row, the menu and
    * the departures board. It can be longer than `name`: Thailand's panel says
@@ -154,7 +156,9 @@ const WORLD_LIST: World[] = [
     href: hrefFor("JOURNEY 5"),
     followHref: brand.instagramUrl,
     name: "THAILAND",
-    label: "THAILAND",
+    // The edition sits under the name on the panel, and in the hero list as "Thailand — Songkran Edition".
+    subname: "SONGKRAN EDITION",
+    label: "THAILAND — SONGKRAN EDITION",
     fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price on request. First 10 pre-registrations get a flat ₹5,000 off.`,
     kicker: journeyById("JOURNEY 5")?.nav?.kicker ?? "SONGKRAN EDITION",
     tagline: "Krabi, Phi Phi and Samui. Then Songkran in Phuket: the world's biggest water fight.",

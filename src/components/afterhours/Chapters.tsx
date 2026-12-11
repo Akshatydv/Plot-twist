@@ -137,7 +137,7 @@ export function ChapterPhiPhi() {
   return (
     <ChapterShell c={c}>
       <DiveDoor c={c} leaving={byId("krabi")} />
-      <section className="relative overflow-hidden text-[var(--ah-dusk)]" style={{ background: "linear-gradient(to bottom, #ffffff 0%, #fff6f9 60%, #ffe4ee 100%)" }}>
+      <section className="relative overflow-hidden text-[var(--ah-dusk)]" style={{ background: "linear-gradient(to bottom, #ffffff 0%, #effcfd 55%, #c9f4f6 100%)" }}>
         <Caustics className="opacity-60" />
         <div ref={ref} className="relative mx-auto max-w-[1280px] px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28 lg:px-14">
           <MaskLines lines={[c.line]} as="p" className="mx-auto max-w-[26ch] text-center font-serif text-[clamp(1.8rem,4.2vw,3.3rem)] italic leading-[1.05] tracking-[-0.01em] text-[var(--ah-pink)]" />
@@ -271,7 +271,7 @@ export function ChapterSongkran() {
   return (
     <ChapterShell c={c}>
       <SplashDoor c={c} leaving={byId("samui")} />
-      <section className="relative overflow-hidden text-white" style={{ background: "linear-gradient(to bottom, #ff2e8a 0%, #ff4f87 38%, #c81e5a 75%, #2b0f1c 100%)" }}>
+      <section className="relative overflow-hidden text-white" style={{ background: "linear-gradient(to bottom, #0a8fae 0%, #0a6f8d 35%, #053a4d 78%, #07040a 100%)" }}>
         <Caustics className="opacity-80" />
         <Bubbles count={26} seed={61} />
         <div className="relative mx-auto max-w-[1280px] px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:px-14">
@@ -350,7 +350,7 @@ export function ChapterSongkran() {
           {/* the pack list */}
           <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
             <div>
-              <p className="text-[10px] font-semibold tracked text-[var(--ah-pink-soft)]">BEFORE YOU FLY</p>
+              <p className="text-[10px] font-semibold tracked text-[var(--sk-foam)]">BEFORE YOU FLY</p>
               <h3 className="mt-3 font-display text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.88]">
                 <WetTitle text="PACK" />
                 <br />
@@ -359,7 +359,7 @@ export function ChapterSongkran() {
               <p className="mt-4 max-w-[36ch] font-serif text-[1.2rem] italic text-white/85">Everything you bring will get wet. Plan accordingly.</p>
             </div>
             <motion.div
-              className="relative rotate-[1.5deg] rounded-[6px] bg-white p-6 pl-12 text-[var(--ah-dusk)] shadow-[0_30px_60px_-20px_rgba(43,15,28,0.6)] sm:p-8 sm:pl-16"
+              className="relative rotate-[1.5deg] rounded-[6px] bg-white p-6 pl-12 text-[var(--ah-dusk)] shadow-[0_30px_60px_-20px_rgba(5,30,41,0.7)] sm:p-8 sm:pl-16"
               style={{ backgroundImage: "repeating-linear-gradient(180deg, transparent 0 39px, rgba(255,79,135,0.18) 39px 40px)" }}
               initial={reduce ? false : { opacity: 0, y: 30, rotate: -4 }}
               whileInView={{ opacity: 1, y: 0, rotate: 1.5 }}
@@ -385,7 +385,7 @@ export function ChapterSongkran() {
             <span aria-hidden className="text-white transition-transform group-hover:translate-y-1">↓</span>
           </a>
         </div>
-        <Wave fill="#07040a" back="rgba(255,46,138,0.5)" />
+        <Wave fill="#07040a" back="rgba(34,184,204,0.45)" />
       </section>
     </ChapterShell>
   );

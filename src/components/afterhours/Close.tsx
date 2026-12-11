@@ -118,7 +118,7 @@ export function FinalCta() {
       <div className="absolute inset-0 opacity-50">
         <Footage slot={{ video: footage.splash.file, image: footage.splash.file.replace(".mp4", "-poster.jpg"), alt: "Friends splashing each other in a pool" }} />
       </div>
-      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 40%, rgba(255,46,138,0.3) 0%, rgba(5,4,10,0.72) 58%, #05040a 100%)" }} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 40%, rgba(10,111,141,0.45) 0%, rgba(5,30,41,0.75) 58%, #05040a 100%)" }} />
       <Bubbles count={20} seed={91} />
       <Droplets count={18} seed={92} />
       <div className="grain pointer-events-none absolute inset-0" />

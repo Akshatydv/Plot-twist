@@ -105,7 +105,7 @@ const WAVE_A = "M0 40 C 150 10 300 70 450 40 S 750 10 900 40 S 1200 70 1350 40 S
 const WAVE_B = "M0 50 C 160 25 290 75 450 50 S 760 20 900 50 S 1190 78 1350 50 S 1660 22 1800 50 V 80 H 0 Z";
 
 /** A two-layer animated wave. `fill` is the colour of the section it leads into. */
-export function Wave({ fill, back = "rgba(255,179,204,0.55)", flip = false, className = "" }: { fill: string; back?: string; flip?: boolean; className?: string }) {
+export function Wave({ fill, back = "rgba(34,184,204,0.55)", flip = false, className = "" }: { fill: string; back?: string; flip?: boolean; className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none relative h-[46px] w-full overflow-hidden sm:h-[70px] ${className}`} style={{ transform: flip ? "scaleY(-1)" : undefined }}>
       <svg viewBox="0 0 900 80" preserveAspectRatio="none" className="sk-wave-b absolute bottom-0 left-0 h-full w-[200%]">
@@ -124,12 +124,12 @@ export function Wave({ fill, back = "rgba(255,179,204,0.55)", flip = false, clas
 
 export function Drop({ className = "", glow = true }: { className?: string; glow?: boolean }) {
   return (
-    <svg aria-hidden viewBox="0 0 60 84" className={className} style={glow ? { filter: "drop-shadow(0 0 18px rgba(255,179,204,0.7))" } : undefined}>
+    <svg aria-hidden viewBox="0 0 60 84" className={className} style={glow ? { filter: "drop-shadow(0 0 18px rgba(34,184,204,0.7))" } : undefined}>
       <defs>
         <radialGradient id="sk-drop" cx="38%" cy="62%" r="65%">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="0.45" stopColor="#ffd6e4" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#ff4f87" stopOpacity="0.85" />
+          <stop offset="0.45" stopColor="#c9f4f6" stopOpacity="0.8" />
+          <stop offset="1" stopColor="#22b8cc" stopOpacity="0.9" />
         </radialGradient>
       </defs>
       <path d="M30 2 C 30 2 4 38 4 55 A 26 26 0 0 0 56 55 C 56 38 30 2 30 2 Z" fill="url(#sk-drop)" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.5" />

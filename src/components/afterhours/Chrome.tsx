@@ -224,6 +224,8 @@ export function StickyCta() {
               </div>
               <a
                 href={sticky.href}
+                target="_blank"
+                rel="noreferrer"
                 onClick={() => track(PLOT_EVENTS.requestInvite)}
                 className="inline-flex min-h-[44px] shrink-0 touch-manipulation items-center gap-2 bg-[var(--ah-pink)] px-5 py-3 text-[12px] font-semibold tracked uppercase text-white"
               >
@@ -234,6 +236,8 @@ export function StickyCta() {
           ) : (
             <a
               href={sticky.href}
+              target="_blank"
+              rel="noreferrer"
               onClick={() => track(PLOT_EVENTS.requestInvite)}
               className="group inline-flex items-center gap-3 bg-[var(--ah-pink)] px-5 py-3 text-[12px] font-semibold tracked uppercase text-white shadow-[5px_5px_0_0_#fff] transition-transform hover:-translate-x-[2px] hover:-translate-y-[2px]"
             >

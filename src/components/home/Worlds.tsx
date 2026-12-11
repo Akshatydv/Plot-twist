@@ -418,6 +418,11 @@ function WorldName({ world: w }: { world: World }) {
           className={`block font-display ${w.name.length > 8 ? "text-[clamp(3.6rem,17vw,12rem)]" : size} uppercase leading-[0.86]`}
         >
           {w.name}
+          {w.subname && (
+            <span className="mt-2 block text-[0.34em] leading-none tracking-[0.02em]" style={{ color: t.accent }}>
+              {w.subname}
+            </span>
+          )}
         </span>
       );
   }

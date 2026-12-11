@@ -29,7 +29,7 @@ const GROUNDS: Record<DayGround, Ground> = {
   phiphi: { bg: "#ffffff", fg: "var(--ah-dusk)", accent: "var(--ah-pink)", muted: "rgba(43,15,28,0.68)", rule: "rgba(43,15,28,0.14)" },
   krabi: { bg: "var(--ah-dusk)", fg: "#ffffff", accent: "var(--ah-pink)", muted: "rgba(255,255,255,0.7)", rule: "rgba(255,255,255,0.16)" },
   samui: { bg: "var(--ah-pink-soft)", fg: "var(--ah-dusk)", accent: "var(--ah-pink-deep)", muted: "rgba(43,15,28,0.7)", rule: "rgba(43,15,28,0.16)" },
-  songkran: { bg: "var(--ah-pink-hot)", fg: "#ffffff", accent: "var(--ah-dusk)", muted: "rgba(255,255,255,0.85)", rule: "rgba(255,255,255,0.3)" },
+  songkran: { bg: "var(--sk-sea)", fg: "#ffffff", accent: "var(--ah-pink)", muted: "rgba(255,255,255,0.82)", rule: "rgba(255,255,255,0.22)" },
 };
 const MOVE_ICON = { ferry: "⛴", boat: "⛵", road: "⟶", flight: "✈" } as const;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -64,7 +64,7 @@ function DayCard({ d, i, total, progress, live }: { d: ItineraryDay; i: number; 
             <Footage slot={d.slot} still={!live} mounted sizes="(min-width:1024px) 50vw, 100vw" />
           </motion.div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
-          {d.peak && <div className="pointer-events-none absolute inset-0 bg-[var(--ah-pink-hot)]/25 mix-blend-soft-light" />}
+          {d.peak && <div className="pointer-events-none absolute inset-0 bg-[var(--sk-aqua)]/25 mix-blend-soft-light" />}
           <span className="absolute left-4 top-3 font-display text-[clamp(4.5rem,13vw,10rem)] leading-[0.8] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.85)] sm:left-6 sm:top-5">
             {d.day}
           </span>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { brand } from "@/content/site";
-import { ahIndex, chapters, contactLine, hero, offer, premise, trip } from "@/content/afterhours";
+import { ahIndex, chapters, contactLine, hero, offer, preRegisterHref, premise, trip } from "@/content/afterhours";
 import { PLOT_EVENTS, track } from "@/lib/analytics";
 import { JourneyMenu } from "../JourneyMenu";
 import { SectionLabel, Note } from "../Bits";
@@ -91,7 +91,9 @@ export function AfterHero() {
 
           <div className="mt-auto">
             <motion.a
-              href="#apply"
+              href={preRegisterHref}
+              target="_blank"
+              rel="noreferrer"
               onClick={() => track(PLOT_EVENTS.requestInvite)}
               className="sk-glass mb-5 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[10px] font-semibold tracked text-white sm:text-[11px]"
               initial={reduce ? false : { opacity: 0, y: -10, scale: 0.9 }}
@@ -159,6 +161,8 @@ export function AfterHero() {
               <div className="flex flex-wrap items-center gap-3 sm:gap-5">
                 <a
                   href={hero.cta.href}
+                  target="_blank"
+                  rel="noreferrer"
                   onClick={() => track(PLOT_EVENTS.requestInvite)}
                   className="group inline-flex min-h-[52px] touch-manipulation items-center justify-center gap-3 bg-[var(--ah-pink)] px-7 py-3.5 text-[12px] font-semibold tracked text-white shadow-[5px_5px_0_0_#fff] transition-transform hover:-translate-x-[2px] hover:-translate-y-[2px]"
                 >
@@ -209,7 +213,7 @@ export function AfterHero() {
           </div>
         </motion.div>
         <div className="absolute inset-x-0 bottom-0 z-10">
-          <Wave fill="#0d0709" back="rgba(255,79,135,0.45)" />
+          <Wave fill="#0d0709" back="rgba(34,184,204,0.5)" />
         </div>
       </div>
     </section>
@@ -275,7 +279,7 @@ export function Premise() {
   return (
     <section id="premise" className="relative overflow-hidden bg-[var(--ah-ink)] px-5 py-24 sm:px-8 sm:py-32 lg:px-14">
       {/* a pink glow behind the fan, and the trip's name, huge and faint */}
-      <div aria-hidden className="pointer-events-none absolute -right-[20%] top-[4%] h-[70vmax] w-[70vmax] rounded-full" style={{ background: "radial-gradient(circle, rgba(255,79,135,0.28) 0%, rgba(255,79,135,0.08) 40%, rgba(13,7,9,0) 70%)" }} />
+      <div aria-hidden className="pointer-events-none absolute -right-[20%] top-[4%] h-[70vmax] w-[70vmax] rounded-full" style={{ background: "radial-gradient(circle, rgba(34,184,204,0.3) 0%, rgba(34,184,204,0.08) 40%, rgba(13,7,9,0) 70%)" }} />
       <div aria-hidden className="pointer-events-none absolute -left-[3vw] top-[38%] select-none whitespace-nowrap font-display text-[34vw] leading-none text-white/[0.03] lg:top-[30%] lg:text-[22vw]">
         SONGKRAN
       </div>
