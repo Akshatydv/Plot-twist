@@ -57,7 +57,7 @@ export default async function PersonalReviewPage({ params }: { params: Promise<{
         <p className="mt-6 max-w-[40ch] font-serif text-[1.35rem] leading-[1.35] text-sand/80">
           It may have been mistyped, or it’s expired. You can still leave a review on the public form — or message us and we’ll send a fresh link.
         </p>
-        <Link href="/reviews#share" className="mt-8 inline-flex min-h-12 items-center bg-sand px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[5px_5px_0_0_#FF4F87]">
+        <Link href="/reviews/share" className="mt-8 inline-flex min-h-12 items-center bg-sand px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[5px_5px_0_0_#FF4F87]">
           Write a review →
         </Link>
       </Shell>

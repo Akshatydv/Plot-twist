@@ -27,7 +27,7 @@ function Closed({ trip }: { trip: GuestTrip }) {
           Guest registration closed when the trip began. If you were on it, we’d love to hear how it went.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Link href="/reviews#share" className="inline-flex min-h-12 items-center bg-sand px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[5px_5px_0_0_#FF4F87]">
+          <Link href="/reviews/share" className="inline-flex min-h-12 items-center bg-sand px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[5px_5px_0_0_#FF4F87]">
             Tell us how it was →
           </Link>
           <Link href="/" className="inline-flex min-h-12 items-center border border-sand/45 px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand hover:bg-sand/10">

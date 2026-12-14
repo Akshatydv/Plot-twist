@@ -83,7 +83,7 @@ export function ReviewsSection({ reviews, count, average }: { reviews: PublicRev
         ))}
         {/* trailing invitation */}
         <li className="flex w-[15rem] shrink-0 snap-start items-center sm:w-[18rem]">
-          <Link href="/reviews#share" className="group block -rotate-2 border-2 border-dashed border-sand/40 p-7 text-center transition hover:rotate-0 hover:border-sand/80">
+          <Link href="/reviews/share" className="group block -rotate-2 border-2 border-dashed border-sand/40 p-7 text-center transition hover:rotate-0 hover:border-sand/80">
             <span className="font-hand text-[2rem] leading-[1] text-[#FF4F87]">your story next?</span>
             <span className="mt-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-sand/70 group-hover:text-sand">Add your review →</span>
           </Link>
