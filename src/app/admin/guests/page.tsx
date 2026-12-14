@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { consentOf, listGuests } from "@/lib/adminGuests";
-import { CONSENT_IDS, GUEST_TRIP } from "@/lib/guestRegistration";
+import { CONSENT_IDS, CURRENT_GUEST_TRIP_ID, GUEST_TRIPS, guestTripById, type GuestTrip } from "@/lib/guestRegistration";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { ReviewLinkButtons } from "@/components/admin/ReviewLinkButtons";
 import { inviteUrl, reviewLinksEnabled } from "@/lib/reviewInvite";
 import { reviewedRegistrationIds } from "@/lib/reviewsStore";
 
 /** wa.me wants the number as digits only, country code included. */
-function whatsappHref(phone: string, firstName: string, url: string) {
-  const digits = phone.replace(/D/g, "");
+function whatsappHref(trip: GuestTrip, phone: string, firstName: string, url: string) {
+  const digits = phone.replace(/\D/g, "");
   if (digits.length < 8) return null;
-  const text = `Hey ${firstName}! Hope you’ve recovered from ${GUEST_TRIP.shortName} 🌴 We’d love to hear how it was — two minutes, your words (and a photo or two if you’ve got them): ${url}`;
+  const text = `Hey ${firstName}! Hope you’ve recovered from ${trip.shortName} 🌴 We’d love to hear how it was — two minutes, your words (and a photo or two if you’ve got them): ${url}`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
@@ -31,29 +31,44 @@ function formatDate(iso: string) {
  * all. Guests who haven't registered are found by comparing against the
  * confirmed-guest list, not this page.
  */
-export default async function GuestsPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function GuestsPage({ searchParams }: { searchParams: Promise<{ q?: string; trip?: string }> }) {
   await requireAdmin();
-  const { q = "" } = await searchParams;
-  const [rows, reviewed] = await Promise.all([listGuests({ q }), reviewedRegistrationIds().catch(() => new Set<string>())]);
+  const { q = "", trip: tripParam } = await searchParams;
+  const trip = guestTripById(tripParam) ?? GUEST_TRIPS[CURRENT_GUEST_TRIP_ID];
+  const [rows, reviewed] = await Promise.all([listGuests({ q, tripId: trip.id }), reviewedRegistrationIds().catch(() => new Set<string>())]);
   const linksOn = reviewLinksEnabled();
   const reviewedCount = rows.filter((r) => reviewed.has(r.id)).length;
 
   return (
     <main className="min-h-screen bg-[#150711] px-5 py-8 text-sand sm:px-8">
       <div className="mx-auto max-w-[1100px]">
-        <AdminHeader title={`Guest registrations — ${GUEST_TRIP.name}`} />
+        <AdminHeader title={`Guest registrations — ${trip.name}`} />
+
+        <nav aria-label="Trip" className="mt-5 flex flex-wrap gap-2">
+          {Object.values(GUEST_TRIPS).map((t) => (
+            <Link
+              key={t.id}
+              href={`/admin/guests?trip=${t.id}`}
+              aria-current={t.id === trip.id ? "page" : undefined}
+              className={`border px-3 py-1.5 text-xs ${t.id === trip.id ? "border-sand bg-sand text-[#150711]" : "border-sand/25 text-sand/70 hover:border-sand/60"}`}
+            >
+              {t.name}
+            </Link>
+          ))}
+        </nav>
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <span className="text-lg font-semibold">
             {rows.length} REGISTERED{q ? " (matching)" : ""}
             <span className="ml-4 text-sm font-normal text-sand/60">{reviewedCount} reviewed</span>
           </span>
-          <a href="/admin/guests/export" className="border border-sand/30 px-4 py-2 text-sm hover:border-sand/60">
+          <a href={`/admin/guests/export?trip=${trip.id}`} className="border border-sand/30 px-4 py-2 text-sm hover:border-sand/60">
             Download CSV (trip operations fields)
           </a>
         </div>
 
         <form method="get" className="mt-6 flex flex-wrap items-end gap-3 border-b border-sand/15 pb-6">
+          <input type="hidden" name="trip" value={trip.id} />
           <div>
             <label htmlFor="q" className="block text-xs text-sand/50">
               Search
@@ -71,7 +86,7 @@ export default async function GuestsPage({ searchParams }: { searchParams: Promi
             Search
           </button>
           {q && (
-            <Link href="/admin/guests" className="text-xs text-sand/50 hover:text-sand">
+            <Link href={`/admin/guests?trip=${trip.id}`} className="text-xs text-sand/50 hover:text-sand">
               Clear
             </Link>
           )}
@@ -151,7 +166,7 @@ export default async function GuestsPage({ searchParams }: { searchParams: Promi
                       ) : linksOn ? (
                         (() => {
                           const url = inviteUrl(r.id)!;
-                          return <ReviewLinkButtons url={url} waHref={whatsappHref(r.phone, r.full_name.split(" ")[0], url)} />;
+                          return <ReviewLinkButtons url={url} waHref={whatsappHref(trip, r.phone, r.full_name.split(" ")[0], url)} />;
                         })()
                       ) : (
                         <span className="text-xs text-sand/40">set REVIEW_LINK_SECRET</span>

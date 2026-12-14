@@ -3,7 +3,7 @@ import { randomInt } from "node:crypto";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isSupabaseConfigured, serviceRoleClient, StorageNotConfiguredError } from "./supabase/serviceRole";
-import { GUEST_TRIP, expandConsents, type GuestConsents, type GuestDetails } from "./guestRegistration";
+import { expandConsents, type GuestConsents, type GuestDetails, type GuestTrip } from "./guestRegistration";
 
 export const ID_BUCKET = "guest-ids";
 
@@ -38,11 +38,11 @@ export type SaveOutcome =
 /** No 0/O/1/I/L — read aloud or copied from a screenshot, a reference shouldn't be ambiguous. */
 const REF_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 
-/** PT-GOA-7K4M9QXD — 31^8 ≈ 8.5e11, drawn from a CSPRNG, so references can't be enumerated. */
-export function newReference(): string {
+/** PT-GOA-7K4M9QXD / PT-SL-… — 31^8 ≈ 8.5e11, drawn from a CSPRNG, so references can't be enumerated. */
+export function newReference(trip: GuestTrip): string {
   let id = "";
   for (let i = 0; i < 8; i++) id += REF_ALPHABET[randomInt(REF_ALPHABET.length)];
-  return `PT-${GUEST_TRIP.shortName.toUpperCase()}-${id}`;
+  return `PT-${trip.refCode}-${id}`;
 }
 
 /** The consent rows as stored: server-side wording and version, one row per underlying consent. */
@@ -67,18 +67,20 @@ type FileRecord = {
 /** Dev fallback only: serialise writes in-process so concurrent requests can't both pass the duplicate check. Postgres does this properly in production. */
 let fileQueue: Promise<unknown> = Promise.resolve();
 function saveToFile(
+  trip: GuestTrip,
   key: string,
   details: GuestDetails,
   consents: GuestConsents,
   reference: string,
   id: IdUpload
 ): Promise<SaveOutcome> {
-  const run = fileQueue.then(() => writeToFile(key, details, consents, reference, id));
+  const run = fileQueue.then(() => writeToFile(trip, key, details, consents, reference, id));
   fileQueue = run.catch(() => undefined);
   return run;
 }
 
 async function writeToFile(
+  trip: GuestTrip,
   key: string,
   details: GuestDetails,
   consents: GuestConsents,
@@ -99,7 +101,7 @@ async function writeToFile(
   }
   const replay = existing.find((r) => r.submission_key === key);
   if (replay) return { status: "replayed", reference: replay.reference };
-  if (existing.some((r) => r.trip_id === GUEST_TRIP.id && r.details.email === details.email)) {
+  if (existing.some((r) => r.trip_id === trip.id && r.details.email === details.email)) {
     return { status: "duplicate" };
   }
 
@@ -110,9 +112,9 @@ async function writeToFile(
   const record: FileRecord = {
     reference,
     submission_key: key,
-    trip_id: GUEST_TRIP.id,
+    trip_id: trip.id,
     details,
-    consents: consentRows(consents),
+    consents: consentRows(trip, consents),
     created_at: new Date().toISOString(),
   };
   await appendFile(FILE, `${JSON.stringify(record)}\n`, "utf8");
@@ -129,6 +131,7 @@ async function writeToFile(
  * @throws {StorageNotConfiguredError} no Supabase credentials outside development
  */
 export async function saveGuestRegistration(
+  trip: GuestTrip,
   submissionKey: string,
   details: GuestDetails,
   consents: GuestConsents,
@@ -136,12 +139,12 @@ export async function saveGuestRegistration(
 ): Promise<SaveOutcome> {
   if (!isSupabaseConfigured) {
     if (process.env.NODE_ENV !== "development") throw new StorageNotConfiguredError();
-    return saveToFile(submissionKey, details, consents, newReference(), id);
+    return saveToFile(trip, submissionKey, details, consents, newReference(trip), id);
   }
 
   // The document goes to the PRIVATE bucket first; only its path is stored in the row.
   // Keyed by submission key, so a retry overwrites the same object instead of piling up copies.
-  const idPath = `${GUEST_TRIP.id}/${submissionKey}.${id.ext}`;
+  const idPath = `${trip.id}/${submissionKey}.${id.ext}`;
   const up = await serviceRoleClient().storage.from(ID_BUCKET).upload(idPath, id.bytes, { contentType: id.mime, upsert: true });
   if (up.error) {
     console.error("[plot] guest id upload failed");
@@ -154,8 +157,8 @@ export async function saveGuestRegistration(
   for (let attempt = 0; attempt < 3; attempt++) {
     const { data, error } = await serviceRoleClient().rpc("submit_guest_registration", {
       p: {
-        trip_id: GUEST_TRIP.id,
-        reference: newReference(),
+        trip_id: trip.id,
+        reference: newReference(trip),
         submission_key: submissionKey,
         full_name: details.fullName,
         date_of_birth: details.dob,
@@ -167,7 +170,7 @@ export async function saveGuestRegistration(
         emergency_phone: details.emergencyPhone,
         safety_note: details.safetyNote || null,
         id_document_path: idPath,
-        consents: consentRows(consents),
+        consents: consentRows(trip, consents),
       },
     });
 

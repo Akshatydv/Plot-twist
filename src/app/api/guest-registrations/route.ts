@@ -1,6 +1,7 @@
 import { NextResponse, after } from "next/server";
 import {
   ID_MAX_BYTES,
+  guestTripById,
   isRegistrationOpen,
   isUuid,
   normaliseDetails,
@@ -10,6 +11,7 @@ import {
   validateIdMeta,
   type GuestConsents,
   type GuestDetails,
+  type GuestTrip,
 } from "@/lib/guestRegistration";
 import { StorageNotConfiguredError, saveGuestRegistration } from "@/lib/guestRegistrationStore";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
@@ -33,18 +35,13 @@ const json = (body: Record<string, unknown>, status: number) =>
  * registered", or what to fix — never anything about anyone else.
  *
  * Request: multipart/form-data with
- *   - `payload`    JSON string: { submissionKey, details, consents, website? }
- *   - `idDocument` the guest's Aadhaar (JPG / PNG / PDF, ≤ 5 MB) — mandatory
+ *   - `payload`    JSON string: { tripId, submissionKey, details, consents, website? }
+ *   - `idDocument` the guest's ID for that trip — Aadhaar or passport (JPG / PNG / PDF, ≤ 5 MB) — mandatory
  *
  * Re-validates everything, including the file's real bytes. The browser's
  * checks are UX; these are the rules.
  */
 export async function POST(request: Request) {
-  // The trip has started (or finished): no more registrations.
-  if (!isRegistrationOpen()) {
-    return json({ ok: false, closed: true, error: "Registration for this trip has closed." }, 410);
-  }
-
   if (!(request.headers.get("content-type") ?? "").toLowerCase().startsWith("multipart/form-data")) {
     return json({ ok: false, error: "Unsupported request." }, 415);
   }
@@ -80,7 +77,7 @@ export async function POST(request: Request) {
   if (typeof payloadRaw !== "string" || payloadRaw.length > MAX_JSON_BYTES) {
     return json({ ok: false, error: "Malformed request." }, 400);
   }
-  let body: { submissionKey?: unknown; details?: unknown; consents?: unknown; website?: unknown };
+  let body: { tripId?: unknown; submissionKey?: unknown; details?: unknown; consents?: unknown; website?: unknown };
   try {
     const parsed = JSON.parse(payloadRaw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object");
@@ -89,19 +86,28 @@ export async function POST(request: Request) {
     return json({ ok: false, error: "Malformed request." }, 400);
   }
 
+  // Requests from before trips had ids were all Goa.
+  const trip: GuestTrip | null = body.tripId === undefined ? guestTripById("goa-2026") : guestTripById(body.tripId);
+  if (!trip) return json({ ok: false, error: "Malformed request." }, 400);
+
+  // The trip has started (or finished): no more registrations.
+  if (!isRegistrationOpen(trip)) {
+    return json({ ok: false, closed: true, error: "Registration for this trip has closed." }, 410);
+  }
+
   // Honeypot: look successful, save nothing.
   if (typeof body.website === "string" && body.website.trim()) {
-    return json({ ok: true, reference: "PT-GOA-XXXXXXXX" }, 201);
+    return json({ ok: true, reference: `PT-${trip.refCode}-XXXXXXXX` }, 201);
   }
 
   if (!isUuid(body.submissionKey)) return json({ ok: false, error: "Malformed request." }, 400);
 
   const details = (body.details ?? {}) as Partial<GuestDetails>;
-  const detailErrors = validateDetails(details);
+  const detailErrors = validateDetails(details, trip);
   const consentErrors = validateConsents(body.consents as Partial<GuestConsents> | undefined);
 
   const file = form.get("idDocument");
-  const idError = !(file instanceof File) ? validateIdMeta(null) : validateIdMeta(file);
+  const idError = !(file instanceof File) ? validateIdMeta(null, trip.idDoc.missing) : validateIdMeta(file, trip.idDoc.missing);
 
   if (Object.keys(detailErrors).length || Object.keys(consentErrors).length || idError) {
     return json({ ok: false, errors: { details: detailErrors, consents: consentErrors, idDocument: idError } }, 422);
@@ -119,7 +125,7 @@ export async function POST(request: Request) {
 
   try {
     const clean = normaliseDetails(details as GuestDetails);
-    const outcome = await saveGuestRegistration(body.submissionKey as string, clean, consents, {
+    const outcome = await saveGuestRegistration(trip, body.submissionKey as string, clean, consents, {
       bytes,
       mime: kind.mime,
       ext: kind.ext,
@@ -138,7 +144,7 @@ export async function POST(request: Request) {
     // response is on its way, so email trouble can never affect the guest.
     if (outcome.status === "created") {
       const ref = outcome.reference;
-      after(() => sendGuestRegistrationAlert({ reference: ref, fullName: clean.fullName, city: clean.city }));
+      after(() => sendGuestRegistrationAlert({ trip, reference: ref, fullName: clean.fullName, city: clean.city }));
     }
     return json({ ok: true, reference: outcome.reference }, outcome.status === "created" ? 201 : 200);
   } catch (err) {

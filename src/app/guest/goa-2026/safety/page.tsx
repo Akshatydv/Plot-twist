@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DocSection, GuestDoc, Pending } from "@/components/guest/GuestDoc";
-import { CONSENT_VERSIONS } from "@/lib/guestRegistration";
+import { GUEST_TRIPS } from "@/lib/guestRegistration";
+
+const trip = GUEST_TRIPS["goa-2026"];
 
 export const metadata: Metadata = {
   title: "Guest Code of Conduct & Safety — Goa | Plot Twist",
@@ -14,14 +16,15 @@ export const metadata: Metadata = {
  * than contract terms, so they are drafted in full. They still have not been
  * reviewed by the business owner or a lawyer, hence the draft banner. Two
  * operational items (who to call, what happens after a breach) need real
- * names and decisions — see <Pending/>. Bump CONSENT_VERSIONS.conduct when
+ * names and decisions — see <Pending/>. Bump the trip's consentVersions.conduct when
  * the text changes.
  */
 export default function GoaSafetyPage() {
   return (
     <GuestDoc
       title="Guest Code of Conduct & Safety"
-      version={CONSENT_VERSIONS.conduct}
+      trip={trip}
+      version={trip.consentVersions.conduct}
       intro="The short version: look after each other, look after yourself, and listen to the people running the day. These apply from the moment the trip starts until it ends."
     >
       <DocSection n="1" title="Respect people’s boundaries">

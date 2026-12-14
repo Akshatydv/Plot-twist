@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DocSection, GuestDoc, Pending } from "@/components/guest/GuestDoc";
-import { CONSENT_VERSIONS } from "@/lib/guestRegistration";
+import { GUEST_TRIPS } from "@/lib/guestRegistration";
+
+const trip = GUEST_TRIPS["goa-2026"];
 import { octoberInclusions as inclusions, octoberPrice as price } from "@/content/goa";
 
 export const metadata: Metadata = {
@@ -19,14 +21,15 @@ export const metadata: Metadata = {
  * — is a <Pending/> block, NOT invented text. Contract terms are a business
  * decision and a lawyer's job; writing plausible-sounding ones would be worse
  * than an honest gap. Replace each <Pending/> with approved wording, then bump
- * CONSENT_VERSIONS.terms in lib/guestRegistration.ts so new registrations
+ * GUEST_TRIPS["goa-2026"].consentVersions.terms in lib/guestRegistration.ts so new registrations
  * record that they agreed to the final text.
  */
 export default function GoaTripTermsPage() {
   return (
     <GuestDoc
       title="Trip Terms & Conditions"
-      version={CONSENT_VERSIONS.terms}
+      trip={trip}
+      version={trip.consentVersions.terms}
       intro="What you’re agreeing to when you join the Goa trip. This is a working draft: sections marked “to be confirmed” are decisions we haven’t published yet and will be completed before the trip."
     >
       <DocSection n="1" title="Booking, payment and cancellation">

@@ -1,7 +1,7 @@
 import "server-only";
 import { serviceRoleClient } from "./supabase/serviceRole";
 import { ID_BUCKET } from "./guestRegistrationStore";
-import { GUEST_TRIP, CONSENT_IDS, type ConsentId } from "./guestRegistration";
+import { CURRENT_GUEST_TRIP_ID, CONSENT_IDS, type ConsentId } from "./guestRegistration";
 
 /**
  * ADMIN DATA ACCESS for guest registrations. Same contract as
@@ -48,7 +48,7 @@ export async function listGuests(opts: { q?: string; tripId?: string } = {}): Pr
   let query = serviceRoleClient()
     .from("guest_registrations")
     .select(COLUMNS)
-    .eq("trip_id", opts.tripId ?? GUEST_TRIP.id)
+    .eq("trip_id", opts.tripId ?? CURRENT_GUEST_TRIP_ID)
     .order("created_at", { ascending: false })
     .limit(500);
 

@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin";
 import { guestsToCsv, listGuests } from "@/lib/adminGuests";
-import { GUEST_TRIP } from "@/lib/guestRegistration";
+import { CURRENT_GUEST_TRIP_ID, GUEST_TRIPS, guestTripById } from "@/lib/guestRegistration";
 
 export const dynamic = "force-dynamic";
 
@@ -10,13 +10,14 @@ export const dynamic = "force-dynamic";
  * user who is not on ADMIN_EMAILS is signed out and redirected, never served).
  * GET only reads; nothing is cached.
  */
-export async function GET() {
+export async function GET(request: Request) {
   await requireAdmin();
-  const csv = guestsToCsv(await listGuests());
+  const trip = guestTripById(new URL(request.url).searchParams.get("trip")) ?? GUEST_TRIPS[CURRENT_GUEST_TRIP_ID];
+  const csv = guestsToCsv(await listGuests({ tripId: trip.id }));
   return new Response(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${GUEST_TRIP.id}-guests.csv"`,
+      "Content-Disposition": `attachment; filename="${trip.id}-guests.csv"`,
       "Cache-Control": "no-store",
     },
   });

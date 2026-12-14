@@ -6,7 +6,7 @@
  * `server-only` and Node APIs.
  *
  * ─── CONSENT TEXT IS DATA ───────────────────────────────────────────────────
- * The exact wording a guest is shown lives in CONSENT_GROUPS below. The form renders
+ * The exact wording a guest is shown lives in consentGroups() below. The form renders
  * from it and the server stores the SERVER's copy of it (never text sent by
  * the browser) next to the version id. So what is on record is, by
  * construction, what the guest was shown at that version. Edit a sentence ->
@@ -16,26 +16,116 @@
  * versions point at are DRAFTS until the business and a lawyer say otherwise.
  */
 
-export const GUEST_TRIP = {
+export type ConsentId = "terms" | "conduct" | "declaration" | "privacy" | "media_organic" | "media_paid";
+
+/**
+ * THE TRIPS THAT TAKE REGISTRATIONS. Each has its own page (`path`), documents,
+ * consent versions and closing time; the form, the route handler and the store
+ * all read the trip from here by id, so a guest can only ever register for a
+ * trip listed below.
+ */
+export type GuestTrip = {
   /** Stored on every row; the unique key for "one registration per guest per trip". */
-  id: "goa-2026",
-  name: "Goa",
-  shortName: "Goa",
-  dates: "17–20 October 2026",
+  id: string;
+  name: string;
+  shortName: string;
+  /** Middle part of the reference, PT-<refCode>-XXXXXXXX. */
+  refCode: string;
+  dates: string;
   /** First day of the trip, ISO. Used for the age-at-travel check. */
-  startDate: "2026-10-17",
-  eyebrow: "GOA · 17–20 OCTOBER 2026",
-  /** The registry id on the website (content/journeys). Used only to exclude Goa from "more trips". */
-  journeyId: "JOURNEY 1",
+  startDate: string;
+  eyebrow: string;
+  /** The registry id on the website (content/journeys). Used only to exclude this trip from "more trips". */
+  journeyId: string;
   /** Route this flow lives at. */
-  path: "/guest/goa-2026",
+  path: string;
   /** Registration closes when the trip starts. After this the page says so and the API refuses. */
-  closesAt: "2026-10-17T00:00:00+05:30",
-} as const;
+  closesAt: string;
+  /** The identity document guests upload. */
+  idDoc: { label: string; hint: string; nameHint: string; missing: string };
+  /** Where the trip happens, for "the laws of …" and the confirmation line. */
+  place: string;
+  /** Local emergency number, for the code of conduct. */
+  emergencyNumber: string;
+  /** Per-record version. Bump whenever the wording OR the document it points at changes materially. */
+  consentVersions: Record<ConsentId, string>;
+  docPaths: { terms: string; conduct: string; privacy: string };
+};
+
+export const GUEST_TRIPS = {
+  "goa-2026": {
+    id: "goa-2026",
+    name: "Goa",
+    shortName: "Goa",
+    refCode: "GOA",
+    dates: "17–20 October 2026",
+    startDate: "2026-10-17",
+    eyebrow: "GOA · 17–20 OCTOBER 2026",
+    journeyId: "JOURNEY 1",
+    path: "/guest/goa-2026",
+    closesAt: "2026-10-17T00:00:00+05:30",
+    idDoc: {
+      label: "Aadhaar card",
+      hint: "A clear photo or scan of the front of your Aadhaar. JPG, PNG or PDF, up to 5 MB.",
+      nameHint: "As it appears on your Aadhaar.",
+      missing: "Upload a photo or scan of your Aadhaar card.",
+    },
+    place: "Goa",
+    emergencyNumber: "112 in India",
+    consentVersions: {
+      terms: "goa-2026-terms-DRAFT-1",
+      conduct: "goa-2026-conduct-DRAFT-1",
+      declaration: "goa-2026-declaration-3",
+      privacy: "privacy-DRAFT-2026-10-11",
+      media_organic: "media-organic-3",
+      media_paid: "media-paid-3",
+    },
+    docPaths: { terms: "/guest/goa-2026/terms", conduct: "/guest/goa-2026/safety", privacy: "/privacy" },
+  },
+  "sri-lanka-2026": {
+    id: "sri-lanka-2026",
+    name: "Sri Lanka",
+    shortName: "Sri Lanka",
+    refCode: "SL",
+    dates: "29 December 2026 – 4 January 2027",
+    startDate: "2026-12-29",
+    eyebrow: "SRI LANKA · 29 DEC 2026 – 4 JAN 2027",
+    journeyId: "JOURNEY 4",
+    path: "/guest/sri-lanka-2026",
+    closesAt: "2026-12-29T00:00:00+05:30",
+    idDoc: {
+      label: "Passport (photo page)",
+      hint: "A clear photo or scan of your passport’s photo page. JPG, PNG or PDF, up to 5 MB.",
+      nameHint: "As it appears on your passport.",
+      missing: "Upload a photo or scan of your passport’s photo page.",
+    },
+    place: "Sri Lanka",
+    emergencyNumber: "119 in Sri Lanka",
+    consentVersions: {
+      terms: "sri-lanka-2026-terms-4",
+      conduct: "sri-lanka-2026-conduct-2",
+      declaration: "sri-lanka-2026-declaration-1",
+      privacy: "privacy-2026-12-15",
+      media_organic: "media-organic-4",
+      media_paid: "media-paid-4",
+    },
+    docPaths: { terms: "/guest/sri-lanka-2026/terms", conduct: "/guest/sri-lanka-2026/safety", privacy: "/privacy" },
+  },
+} as const satisfies Record<string, GuestTrip>;
+
+export type GuestTripId = keyof typeof GUEST_TRIPS;
+
+/** The trip the admin pages open on when none is chosen. */
+export const CURRENT_GUEST_TRIP_ID: GuestTripId = "sri-lanka-2026";
+
+/** The trip for an id sent by a browser, or null if it isn't one we take registrations for. */
+export function guestTripById(id: unknown): GuestTrip | null {
+  return typeof id === "string" && Object.prototype.hasOwnProperty.call(GUEST_TRIPS, id) ? GUEST_TRIPS[id as GuestTripId] : null;
+}
 
 /** Is the registration form still taking submissions? `now` is injectable for tests. */
-export function isRegistrationOpen(now: Date = new Date()): boolean {
-  return now.getTime() < new Date(GUEST_TRIP.closesAt).getTime();
+export function isRegistrationOpen(trip: GuestTrip, now: Date = new Date()): boolean {
+  return now.getTime() < new Date(trip.closesAt).getTime();
 }
 
 /** Minimum age on the first day of the trip. Taken from the published "ages 18–30" trip rule (content/goa.ts) — only the floor is enforced, as a guest cannot give the consents below if they are a minor. */
@@ -56,22 +146,6 @@ export const MIN_AGE_AT_TRIP = 18;
  * photo/video permission a condition of joining weakens it as "freely given"
  * consent under India's DPDP Act; see docs/guest-registration.md.
  */
-/**
- * TWO CLUBBED DECLARATIONS, EACH A SINGLE TICK.
- *
- * The guest ticks two boxes; the server expands each into the underlying
- * consent records so the audit trail stays granular (each row has its own
- * version). Every row stores the FULL wording of the box that was ticked —
- * what was actually shown — not a fragment.
- *
- *   agreement      -> terms + conduct + declaration
- *   privacy_media  -> privacy + media_organic + media_paid
- *
- * Everything is mandatory by business decision. NOTE for legal review: making
- * photo/video permission a condition of joining weakens it as "freely given"
- * consent under India's DPDP Act; see docs/guest-registration.md.
- */
-export type ConsentId = "terms" | "conduct" | "declaration" | "privacy" | "media_organic" | "media_paid";
 export type ConsentGroupId = "agreement" | "privacy_media";
 
 export type ConsentGroup = {
@@ -81,50 +155,37 @@ export type ConsentGroup = {
   ids: ConsentId[];
 };
 
-export const CONSENT_GROUPS: Record<ConsentGroupId, ConsentGroup> = {
-  agreement: {
-    id: "agreement",
-    ids: ["terms", "conduct", "declaration"],
-    text: "I have read and agree to the Plot Twist Trip Terms & Conditions for Goa and the Guest Code of Conduct and safety guidelines, and I confirm that the information I have provided is accurate to the best of my knowledge.",
-  },
-  privacy_media: {
-    id: "privacy_media",
-    ids: ["privacy", "media_organic", "media_paid"],
-    text: "I have read the privacy notice, and I’m happy for Plot Twist to use photos and videos from the trip.",
-  },
-};
+/** The exact wording beside each tick box, for a trip. */
+export function consentGroups(trip: GuestTrip): Record<ConsentGroupId, ConsentGroup> {
+  return {
+    agreement: {
+      id: "agreement",
+      ids: ["terms", "conduct", "declaration"],
+      text: `I have read and agree to the Plot Twist Trip Terms & Conditions for ${trip.name} and the Guest Code of Conduct and safety guidelines, and I confirm that the information I have provided is accurate to the best of my knowledge.`,
+    },
+    privacy_media: {
+      id: "privacy_media",
+      ids: ["privacy", "media_organic", "media_paid"],
+      text: "I have read and agree to the privacy notice.",
+    },
+  };
+}
 
-/** Per-record version. Bump whenever the wording OR the document it points at changes materially. */
-export const CONSENT_VERSIONS: Record<ConsentId, string> = {
-  terms: "goa-2026-terms-DRAFT-1",
-  conduct: "goa-2026-conduct-DRAFT-1",
-  declaration: "goa-2026-declaration-3",
-  privacy: "privacy-DRAFT-2026-10-11",
-  media_organic: "media-organic-3",
-  media_paid: "media-paid-3",
-};
-
-export const CONSENT_IDS = Object.keys(CONSENT_VERSIONS) as ConsentId[];
-export const CONSENT_GROUP_IDS = Object.keys(CONSENT_GROUPS) as ConsentGroupId[];
+export const CONSENT_IDS: ConsentId[] = ["terms", "conduct", "declaration", "privacy", "media_organic", "media_paid"];
+export const CONSENT_GROUP_IDS: ConsentGroupId[] = ["agreement", "privacy_media"];
 
 /** The stored consent rows for a set of ticked groups: every id in a ticked group, with the group's full wording. */
-export function expandConsents(ticked: GuestConsents) {
+export function expandConsents(trip: GuestTrip, ticked: GuestConsents) {
+  const groups = consentGroups(trip);
   return CONSENT_GROUP_IDS.flatMap((g) =>
-    CONSENT_GROUPS[g].ids.map((id) => ({
+    groups[g].ids.map((id) => ({
       consent_type: id,
       granted: ticked[g] === true,
-      policy_version: CONSENT_VERSIONS[id],
-      consent_text: CONSENT_GROUPS[g].text,
+      policy_version: trip.consentVersions[id],
+      consent_text: groups[g].text,
     }))
   );
 }
-
-/** Where each document lives. Opened in a new tab so the form keeps its state. */
-export const GUEST_DOC_PATHS = {
-  terms: "/guest/goa-2026/terms",
-  conduct: "/guest/goa-2026/safety",
-  privacy: "/privacy",
-} as const;
 
 /* ------------------------------------------------------------------ */
 /* input                                                               */
@@ -257,7 +318,7 @@ function validatePhone(raw: string, label: string): string | undefined {
 }
 
 /** `today` is injectable so the date rules are testable. */
-export function validateDetails(input: Partial<GuestDetails>, today: Date = new Date()): DetailErrors {
+export function validateDetails(input: Partial<GuestDetails>, trip: GuestTrip, today: Date = new Date()): DetailErrors {
   const e: DetailErrors = {};
 
   const name = cleanText(input.fullName);
@@ -273,7 +334,7 @@ export function validateDetails(input: Partial<GuestDetails>, today: Date = new 
     if (!d) e.dob = "Enter a valid date.";
     else if (d.getTime() > todayUtc.getTime()) e.dob = "Your date of birth can’t be in the future.";
     else if (ageOn(d, todayUtc) > 100) e.dob = "Double-check the year.";
-    else if (ageOn(d, parseIsoDate(GUEST_TRIP.startDate)!) < MIN_AGE_AT_TRIP) {
+    else if (ageOn(d, parseIsoDate(trip.startDate)!) < MIN_AGE_AT_TRIP) {
       e.dob = `Guests need to be ${MIN_AGE_AT_TRIP}+ on the first day of the trip. If this is a mistake, message us.`;
     }
   }
@@ -344,15 +405,15 @@ export function maskPhone(phone: string): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* ID document (Aadhaar) — mandatory                                   */
+/* ID document (Aadhaar or passport, per trip) — mandatory            */
 /* ------------------------------------------------------------------ */
 
 export const ID_MAX_BYTES = 5 * 1024 * 1024;
 export const ID_TYPES = ["image/jpeg", "image/png", "application/pdf"] as const;
 
 /** Browser-side check from the File's metadata. UX only — the server re-checks the real bytes. */
-export function validateIdMeta(file: { type: string; size: number } | null | undefined): string | undefined {
-  if (!file) return "Upload a photo or scan of your Aadhaar card.";
+export function validateIdMeta(file: { type: string; size: number } | null | undefined, missing = "Upload a photo or scan of your ID."): string | undefined {
+  if (!file) return missing;
   if (file.size === 0) return "That file is empty.";
   if (file.size > ID_MAX_BYTES) return "That file is over 5 MB — try a smaller photo or a PDF.";
   if (!(ID_TYPES as readonly string[]).includes(file.type)) return "Upload a JPG, PNG or PDF.";

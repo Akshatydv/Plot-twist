@@ -8,8 +8,7 @@ import { Logo } from "@/components/Logo";
 import {
   EMPTY_CONSENTS,
   EMPTY_DETAILS,
-  GUEST_DOC_PATHS,
-  GUEST_TRIP,
+  GUEST_TRIPS,
   ID_MAX_BYTES,
   LIMITS,
   validateConsents,
@@ -19,13 +18,15 @@ import {
   type DetailErrors,
   type GuestConsents,
   type GuestDetails,
+  type GuestTrip,
+  type GuestTripId,
 } from "@/lib/guestRegistration";
 
 /**
  * THE GUEST REGISTRATION — one page, one button.
  *
  * Everything is required and everything is on a single screen: details,
- * emergency contact, Aadhaar upload, two tick boxes, Submit. No steps and no
+ * emergency contact, ID upload (Aadhaar or passport, per trip), two tick boxes, Submit. No steps and no
  * review screen, by design, to keep the number of taps as low as possible.
  *
  * Privacy decisions worth knowing about:
@@ -227,7 +228,8 @@ function formatSize(bytes: number) {
 /* the page                                                                */
 /* ---------------------------------------------------------------------- */
 
-export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip[]; instagramUrl: string }) {
+export function GuestRegistrationFlow({ tripId, trips, instagramUrl }: { tripId: GuestTripId; trips: MoreTrip[]; instagramUrl: string }) {
+  const trip: GuestTrip = GUEST_TRIPS[tripId];
   const reduce = useReducedMotion();
   const [done, setDone] = useState(false);
   const [details, setDetails] = useState<GuestDetails>(EMPTY_DETAILS);
@@ -277,14 +279,14 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
       // Once a field has been flagged, refresh its message as they type.
       setDetailErrors((prev) => {
         if (!prev[key]) return prev;
-        return { ...prev, [key]: validateDetails({ ...details, [key]: value })[key] };
+        return { ...prev, [key]: validateDetails({ ...details, [key]: value }, trip)[key] };
       });
     },
     [details]
   );
 
   const blurField = (key: keyof GuestDetails) => {
-    const msg = validateDetails(details)[key];
+    const msg = validateDetails(details, trip)[key];
     setDetailErrors((prev) => ({ ...prev, [key]: msg }));
   };
 
@@ -303,15 +305,15 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
 
   const onPickFile = (file: File | null) => {
     setIdFile(file);
-    setIdError(file ? validateIdMeta(file) : undefined);
+    setIdError(file ? validateIdMeta(file, trip.idDoc.missing) : undefined);
   };
 
   const submit = async () => {
     if (inFlight.current) return; // a double-tap must not fire a second request
 
-    const dErr = validateDetails(details);
+    const dErr = validateDetails(details, trip);
     const cErr = validateConsents(consents);
-    const iErr = validateIdMeta(idFile);
+    const iErr = validateIdMeta(idFile, trip.idDoc.missing);
     setDetailErrors(dErr);
     setConsentErrors(cErr);
     setIdError(iErr);
@@ -335,7 +337,7 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
     const timer = window.setTimeout(() => ctrl.abort(), 45_000);
     try {
       const form = new FormData();
-      form.append("payload", JSON.stringify({ submissionKey, details, consents, website: hp }));
+      form.append("payload", JSON.stringify({ tripId: trip.id, submissionKey, details, consents, website: hp }));
       form.append("idDocument", idFile as File);
 
       const res = await fetch("/api/guest-registrations", { method: "POST", body: form, signal: ctrl.signal, cache: "no-store" });
@@ -420,7 +422,7 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
                 void submit();
               }}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/70 sm:text-[12px]">{GUEST_TRIP.eyebrow}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/70 sm:text-[12px]">{trip.eyebrow}</p>
               <h1 id="gf-h" className="mt-3 font-display text-[clamp(2rem,8vw,3.4rem)] uppercase leading-[0.96] tracking-[-0.005em]">
                 Before we make the memories, a few little things.
               </h1>
@@ -439,7 +441,7 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
                 <TextField
                   id="gf-fullName"
                   label="Full legal name"
-                  hint="As it appears on your Aadhaar."
+                  hint={trip.idDoc.nameHint}
                   value={details.fullName}
                   onChange={(v) => setField("fullName", v)}
                   onBlur={() => blurField("fullName")}
@@ -563,7 +565,7 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
 
               <div className="mt-10">
                 <label htmlFor="gf-idDocument" className="block text-[0.92rem] font-semibold">
-                  Aadhaar card <Req />
+                  {trip.idDoc.label} <Req />
                 </label>
                 <p id="gf-idDocument-hint" className="mt-0.5 text-[0.85rem] leading-snug text-ink/60">
                   A clear photo or scan — JPG, PNG or PDF, up to {ID_MAX_BYTES / 1024 / 1024} MB. It’s stored privately and only used to verify your
@@ -607,8 +609,8 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
                   }}
                   error={consentErrors.agreement}
                 >
-                  I have read and agree to the Plot Twist <DocLink href={GUEST_DOC_PATHS.terms}>Trip Terms &amp; Conditions</DocLink> for Goa and the
-                  Guest <DocLink href={GUEST_DOC_PATHS.conduct}>Code of Conduct and safety guidelines</DocLink>, and I confirm that the
+                  I have read and agree to the Plot Twist <DocLink href={trip.docPaths.terms}>Trip Terms &amp; Conditions</DocLink> for {trip.name} and the
+                  Guest <DocLink href={trip.docPaths.conduct}>Code of Conduct and safety guidelines</DocLink>, and I confirm that the
                   information I have provided is accurate to the best of my knowledge.
                 </Check>
                 <Check
@@ -620,8 +622,7 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
                   }}
                   error={consentErrors.privacy_media}
                 >
-                  I have read the <DocLink href={GUEST_DOC_PATHS.privacy}>privacy notice</DocLink>, and I’m happy for Plot Twist to use photos and videos from
-                  the trip.
+                  I have read and agree to the <DocLink href={trip.docPaths.privacy}>privacy notice</DocLink>.
                 </Check>
                 <p className="px-1 text-[0.82rem] leading-snug text-ink/60">
                   Links open in a new tab, so you won’t lose anything you’ve typed. Agreeing doesn’t remove Plot Twist’s own responsibility to look
@@ -644,12 +645,12 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
                 </p>
                 <p className="mt-4 text-center text-[0.82rem] leading-relaxed text-ink/60">
                   Your information is handled carefully and used for trip coordination and the purposes in our{" "}
-                  <DocLink href={GUEST_DOC_PATHS.privacy}>privacy notice</DocLink>.
+                  <DocLink href={trip.docPaths.privacy}>privacy notice</DocLink>.
                 </p>
               </div>
             </form>
           ) : (
-            reference && <Confirmation headingRef={doneHeadingRef} reference={reference} trips={trips} instagramUrl={instagramUrl} />
+            reference && <Confirmation trip={trip} headingRef={doneHeadingRef} reference={reference} trips={trips} instagramUrl={instagramUrl} />
           )}
         </motion.div>
       </main>
@@ -660,11 +661,13 @@ export function GuestRegistrationFlow({ trips, instagramUrl }: { trips: MoreTrip
 /* ---------------------------------------------------------------------- */
 
 function Confirmation({
+  trip,
   headingRef,
   reference,
   trips,
   instagramUrl,
 }: {
+  trip: GuestTrip;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   reference: string;
   trips: MoreTrip[];
@@ -680,7 +683,7 @@ function Confirmation({
           Registration confirmed
         </p>
         <h2 id="gf-h" ref={headingRef} tabIndex={-1} className="mt-5 font-display text-[clamp(2.1rem,8vw,3.6rem)] uppercase leading-[0.96] outline-none">
-          You’re all set. Goa, here we come.
+          You’re all set. {trip.name}, here we come.
         </h2>
         <p className="mt-5 max-w-[50ch] font-serif text-[1.25rem] leading-[1.4] text-sand/85">
           Your guest registration is complete. We’re looking forward to a few days of great experiences, new connections and memories worth keeping.
@@ -688,8 +691,8 @@ function Confirmation({
 
         <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-sand/15 sm:grid-cols-3">
           {[
-            ["Trip", GUEST_TRIP.name],
-            ["Dates", GUEST_TRIP.dates],
+            ["Trip", trip.name],
+            ["Dates", trip.dates],
             ["Reference", reference],
           ].map(([k, v]) => (
             <div key={k} className="bg-[#1a0817] p-4">
@@ -734,7 +737,7 @@ function Confirmation({
           <h2 id="gf-more" className="font-display text-[clamp(1.8rem,6.6vw,2.8rem)] uppercase leading-none">
             One trip down. More stories ahead.
           </h2>
-          <p className="mt-3 font-serif text-[1.3rem] text-ink/75">If Goa is only the beginning, there’s more to discover.</p>
+          <p className="mt-3 font-serif text-[1.3rem] text-ink/75">If {trip.name} is only the beginning, there’s more to discover.</p>
 
           <ul className="mt-7 grid gap-4 sm:grid-cols-2">
             {trips.map((t) => (

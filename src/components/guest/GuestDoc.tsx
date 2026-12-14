@@ -1,21 +1,23 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import type { GuestTrip } from "@/lib/guestRegistration";
 
 /**
  * Shared chrome for the two trip documents guests are asked to agree to.
  * Same dark editorial treatment as /terms and /privacy.
  *
- * Both documents are DRAFTS. The banner is not decoration: it is the honest
- * statement that nobody has signed these off, and it must be removed only by
- * a person who has the authority to say they are final.
+ * The draft banner shows on the Goa documents, which were never finalised. The
+ * business removed it for later trips.
  */
 export function GuestDoc({
+  trip,
   title,
   intro,
   version,
   children,
 }: {
+  trip: GuestTrip;
   title: string;
   intro: string;
   version: string;
@@ -29,10 +31,12 @@ export function GuestDoc({
       <div className="mx-auto max-w-[68ch]">
         <Logo className="text-[18px] sm:text-[22px]" />
 
-        <div className="mt-10 inline-block -rotate-2 border-2 border-[#FFD75E] px-3 py-1 text-[10px] tracked text-[#FFD75E]">
-          DRAFT — NOT LEGALLY REVIEWED
-        </div>
-        <p className="mt-3 text-[11px] uppercase tracking-[0.22em] text-sand/50">Goa · 17–20 October 2026 · {version}</p>
+        {trip.id === "goa-2026" && (
+          <div className="mt-10 inline-block -rotate-2 border-2 border-[#FFD75E] px-3 py-1 text-[10px] tracked text-[#FFD75E]">
+            DRAFT — NOT LEGALLY REVIEWED
+          </div>
+        )}
+        <p className={`${trip.id === "goa-2026" ? "mt-3" : "mt-8"} text-[11px] uppercase tracking-[0.22em] text-sand/50`}>{trip.name} · {trip.dates} · {version}</p>
 
         <h1 className="mt-4 font-display text-[clamp(2rem,7vw,3.4rem)] uppercase leading-[0.95]">{title}</h1>
         <p className="mt-3 max-w-[52ch] text-sand/65">{intro}</p>
@@ -40,7 +44,7 @@ export function GuestDoc({
         <div className="mt-10 space-y-9 text-[15px] leading-[1.65] text-sand/85">{children}</div>
 
         <Link
-          href="/guest/goa-2026"
+          href={trip.path}
           className="mt-14 inline-flex items-center gap-2 border-b border-sand/30 pb-1 text-[12px] tracked text-sand/60 hover:text-sand"
         >
           ← back to registration
