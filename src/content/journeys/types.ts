@@ -75,7 +75,13 @@ export type LadderRung = {
  * its own one-off transition, then the whole week on one screen. See
  * components/afterhours/AfterHoursPage.tsx and docs/thailand-after-hours-design.md.
  */
-export type JourneyPageVariant = "mystery" | "reveal" | "edc" | "bir" | "srilanka" | "goaopener" | "afterhours";
+/**
+ * "bali" is the seventh: Journey 6, Bali, 20–27 March 2027. Opening titles
+ * over a film, then three chapters (Seminyak, Gili Trawangan, Ubud), each
+ * entered through a window that widens to full bleed. See
+ * components/bali/BaliPage.tsx and content/bali.ts.
+ */
+export type JourneyPageVariant = "mystery" | "reveal" | "edc" | "bir" | "srilanka" | "goaopener" | "afterhours" | "bali";
 
 export type JourneyConfig = {
   /** The stored id. Written to every application row and every analytics event. */

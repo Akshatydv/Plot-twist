@@ -5,6 +5,10 @@ import { JOURNEYS, journeyBySlug, journeyOwnsRoot } from "@/content/journeys";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { journeyGraph } from "@/lib/seo/schema";
 import { faq } from "@/content/thailand";
+import { faq as baliFaq } from "@/content/bali";
+
+/** Bali's answered questions only: an unanswered one is not rendered as an answer, so it is not marked up as one. */
+const baliFaqSchema = baliFaq.items.filter((i): i is { q: string; answer: string } => Boolean(i.answer)).map((i) => ({ q: i.q, a: i.answer }));
 
 /**
  * /journey/1, /journey/2, /journey/3 … (old slugs redirect: see next.config.ts)
@@ -103,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ journey: stri
             destination: journey.seo.destination,
             // Only Journey 02 renders a visible FAQ, and the markup is only
             // honest because it does. See faqSchema in lib/seo/schema.ts.
-            faq: journey.pageVariant === "edc" ? faq.items : undefined,
+            faq: journey.pageVariant === "edc" ? faq.items : journey.pageVariant === "bali" ? baliFaqSchema : undefined,
           })}
         />
       )}

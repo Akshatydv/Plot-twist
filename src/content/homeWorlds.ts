@@ -20,6 +20,7 @@ import { journeyById, journeyHref } from "@/content/journeys";
 import { GOA, facts as goaFacts, price as goaPrice } from "@/content/goa";
 import { trip as slTrip, price as slPrice } from "@/content/srilanka";
 import { trip as ahTrip, itinerary as ahItinerary, included as ahIncluded } from "@/content/afterhours";
+import { trip as blTrip, fromPrice as blFrom, included as blIncluded } from "@/content/bali";
 import { brand } from "@/content/site";
 import { MEDIA, type MediaSlot } from "@/content/home";
 
@@ -108,7 +109,7 @@ function hrefFor(id: string): string | null {
 }
 
 /**
- * Sri Lanka, Thailand (Songkran Edition), then Goa (18–21 Dec, then New Year's; parked). Bir × Barot and Thailand × EDC are retired.
+ * Sri Lanka, Thailand (Songkran Edition), Bali, then Goa (18–21 Dec, then New Year's; parked). Bir × Barot and Thailand × EDC are retired.
  * Kickers carry no journey numbers — trips are named by place only.
  */
 const noNumber = (k: string) => k.replace(/^JOURNEY\s*\d+\s*[·—-]\s*/i, "").trim();
@@ -183,6 +184,40 @@ const WORLD_LIST: World[] = [
       type: "display",
       scrim:
         "linear-gradient(180deg,rgba(43,15,28,0.5) 0%,rgba(43,15,28,0.05) 30%,rgba(43,15,28,0.55) 50%,rgba(30,8,20,0.88) 68%,rgba(20,5,14,0.96) 100%)",
+    },
+  },
+  {
+    key: "bali",
+    // Journey 6 — Bali, 20–27 March 2027 (content/bali.ts). Dates, length, price and the fine print are read from there.
+    journeyId: "JOURNEY 6",
+    href: hrefFor("JOURNEY 6"),
+    followHref: brand.instagramUrl,
+    name: "BALI",
+    subname: "ONE ISLAND. THREE WORLDS.",
+    label: "BALI — SEMINYAK, GILI & UBUD",
+    fineprint: `Not included: ${blIncluded.excluded.join(", ").toLowerCase()}. The final inclusions list is confirmed in writing before you pay.`,
+    kicker: journeyById("JOURNEY 6")?.nav?.kicker ?? "20–27 MARCH 2027",
+    tagline: "Beach clubs and Holi in Seminyak, bicycles on Gili, then Ubud's jungle.",
+    vibes: ["SEMINYAK", "NUSA PENIDA", "GILI T", "UBUD"],
+    dates: blTrip.dates.value,
+    datesShort: "MAR 20–27",
+    duration: `${blTrip.duration.days} DAYS`,
+    price: blFrom(),
+    status: { label: "APPLICATIONS OPEN", open: true },
+    // The Bali page's own hero cut (public/videos/bali, make-bali-web.js).
+    media: {
+      video: { src: "/videos/bali/hero.mp4", srcMobile: "/videos/bali/hero-tall.mp4" },
+      poster: "/videos/bali/hero-poster.jpg",
+      reel: [{ kind: "image", src: "/videos/bali/hero-poster.jpg", focal: "50% 50%" }],
+    },
+    theme: {
+      bg: "#0d2219",
+      fg: "#fbf4ea",
+      accent: "#ff4f87",
+      accent2: "#b9e27a",
+      type: "display",
+      scrim:
+        "linear-gradient(180deg,rgba(13,34,25,0.5) 0%,rgba(13,34,25,0.05) 30%,rgba(13,34,25,0.55) 50%,rgba(9,24,17,0.88) 68%,rgba(6,16,11,0.96) 100%)",
     },
   },
   {

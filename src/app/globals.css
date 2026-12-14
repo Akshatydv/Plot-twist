@@ -1480,3 +1480,49 @@ body {
   .ah .bir-kenburns { animation: none; }
   .ah .bir-grade { filter: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* BALI — ONE ISLAND. A THOUSAND PLOT TWISTS. (Journey 6)              */
+/* Scoped under .bali, as Thailand is under .ah. Brand pink and sunset */
+/* lead; each chapter adds the one colour of its world: Seminyak's     */
+/* sunset pink, Gili's lagoon, Ubud's rice-green.                      */
+/* ------------------------------------------------------------------ */
+.bali {
+  --bl-pink: #ff4f87;
+  --bl-sunset: #ff7a3d;
+  --bl-ink: #0c0a0b;
+  --bl-night: #070607;
+  --bl-bone: #fbf4ea;
+  --bl-sand: #f6eee2;
+  --bl-lagoon: #2ec4c4;
+  --bl-lagoon-deep: #0b5a63;
+  --bl-jungle: #0d2219;
+  --bl-moss: #1d3d2c;
+  --bl-rice: #b9e27a;
+  --edc-hot: var(--bl-pink);
+  background: var(--bl-ink);
+  color: var(--bl-bone);
+}
+
+/* the scroll cue: a dot running down a line */
+.bl-cue { animation: bl-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes bl-cue {
+  0% { transform: translateY(-100%); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(260%); opacity: 0; }
+}
+/* the endless strip of place names */
+.bl-marquee { animation: bl-marquee 38s linear infinite; }
+@keyframes bl-marquee { to { transform: translateX(-50%); } }
+/* Holi: colour clouds that breathe */
+.bl-bloom { animation: bl-bloom 9s ease-in-out infinite alternate; }
+@keyframes bl-bloom {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, -4%, 0) scale(1.12); }
+}
+/* outline display type */
+.bl-outline { color: transparent; -webkit-text-stroke: 1.5px var(--stroke, #fbf4ea); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-cue, .bl-marquee, .bl-bloom { animation: none !important; }
+}

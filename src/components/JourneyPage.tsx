@@ -22,6 +22,7 @@ import { BirPage } from "@/components/bir/BirPage";
 import { SriLankaPage } from "@/components/srilanka/SriLankaPage";
 import { GoaDecPage } from "@/components/goadec/GoaDecPage";
 import { AfterHoursPage } from "@/components/afterhours/AfterHoursPage";
+import { BaliPage } from "@/components/bali/BaliPage";
 import type { JourneyConfig } from "@/content/journeys";
 
 /**
@@ -98,6 +99,17 @@ export function JourneyPage({ journey }: { journey: JourneyConfig }) {
       <JourneyProvider journey={journey}>
         <PlotProvider>
           <AfterHoursPage />
+        </PlotProvider>
+      </JourneyProvider>
+    );
+  }
+
+  /* BALI — ONE ISLAND. A THOUSAND PLOT TWISTS. Journey 6. Same wrapper contract as the others. */
+  if (journey.pageVariant === "bali") {
+    return (
+      <JourneyProvider journey={journey}>
+        <PlotProvider>
+          <BaliPage />
         </PlotProvider>
       </JourneyProvider>
     );

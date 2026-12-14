@@ -14,6 +14,7 @@ import { JOURNEY_5 } from "./journey5";
 import { JOURNEY_GOA_OPENER } from "./journey-goa-opener";
 import { JOURNEY_GOA_JAN } from "./journey-goa-jan";
 import { JOURNEY_BALI } from "./journey-bali";
+import { JOURNEY_6 } from "./journey6";
 import type { JourneyConfig, JourneyId } from "./types";
 
 export type { JourneyConfig, JourneyId, JourneyPageVariant, LadderRung } from "./types";
@@ -28,7 +29,8 @@ export type { JourneyConfig, JourneyId, JourneyPageVariant, LadderRung } from ".
  *   Thailand × EDC         id "JOURNEY 3"   /journey/thailand-edc
  *   Sri Lanka              id "JOURNEY 4"   /journey/sri-lanka  (ids stay as stored; only names are public)
  *   Thailand · After Hours id "JOURNEY 5"   /journey/thailand
- *   Bali (retired)            id "BALI"        (no public page)
+ *   Bali · March 2027      id "JOURNEY 6"   /journey/bali
+ *   Bali (retired mystery) id "BALI"        (no public page; slug bali-mystery)
  *
  * They used to be "JOURNEY 00" / "JOURNEY 03" / "JOURNEY 02" / "JOURNEY 01",
  * which is why older comments across the codebase still say Journey 00 (Goa),
@@ -37,7 +39,7 @@ export type { JourneyConfig, JourneyId, JourneyPageVariant, LadderRung } from ".
  *
  * Ordered as the homepage shows them.
  */
-export const JOURNEYS: JourneyConfig[] = [JOURNEY_1, JOURNEY_GOA_JAN, JOURNEY_GOA_OPENER, JOURNEY_2, JOURNEY_3, JOURNEY_4, JOURNEY_5, JOURNEY_BALI];
+export const JOURNEYS: JourneyConfig[] = [JOURNEY_1, JOURNEY_GOA_JAN, JOURNEY_GOA_OPENER, JOURNEY_2, JOURNEY_3, JOURNEY_4, JOURNEY_5, JOURNEY_6, JOURNEY_BALI];
 
 /**
  * THE OLD IDS, AND WHERE THEY GO.

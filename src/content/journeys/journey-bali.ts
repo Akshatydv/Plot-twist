@@ -17,7 +17,8 @@ import type { JourneyConfig } from "./types";
 
 export const JOURNEY_BALI: JourneyConfig = {
   id: "BALI",
-  slug: "bali",
+  /** Was "bali"; that URL now belongs to Journey 6 (content/journeys/journey6.ts). Retired, so this slug only ever redirects home. */
+  slug: "bali-mystery",
   displayName: "Bali (retired)",
   /** Off the public site for now — see `retired` in types.ts. */
   retired: true,
