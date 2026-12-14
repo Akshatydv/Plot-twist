@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ahIndex, chapters, contactLine, credits, finalCta, footage, included, offer, photos, trip, why } from "@/content/afterhours";
+import { ahIndex, chapters, contactLine, credits, finalCta, footage, included, liveTier, offer, photos, priceTiers, trip, why } from "@/content/afterhours";
 import { PLOT_EVENTS } from "@/lib/analytics";
 import { PlotButton, SectionLabel } from "../Bits";
 import { Focus, Footage, MaskLines, useCalm } from "../bir/Scenery";
@@ -140,12 +141,10 @@ export function FinalCta() {
             <span className="rounded-full bg-[var(--ah-pink-hot)] px-3 py-1 font-display text-[1.2rem] tracking-[0.04em] text-white">{offer.short}</span>
             <span className="text-[0.95rem] text-white/90">{offer.line}</span>
           </div>
-          <p className="mt-4 text-[11px] font-semibold tracked text-white/70">
-            {trip.dates.long} · {trip.duration.value} ·{" "}
-            <a href={`https://wa.me/${contactLine.whatsapp}?text=${encodeURIComponent(contactLine.pricePrefill)}`} target="_blank" rel="noreferrer" className="text-[var(--ah-pink)] underline underline-offset-4">
-              {trip.price.pending.toUpperCase()} ↗
-            </a>
+          <p className="mt-5 text-[12px] font-semibold tracked text-white/80">
+            TRIP DATES · {trip.dates.long} · {trip.duration.value}
           </p>
+          <PriceLadder />
         </Focus>
         <Focus delay={0.6}>
           <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
@@ -192,5 +191,25 @@ export function PhotoCredits() {
         </ul>
       </details>
     </section>
+  );
+}
+
+/** The three price tiers with their dates; today's is lit, past ones are struck through. */
+function PriceLadder() {
+  const [live, setLive] = useState(0);
+  useEffect(() => setLive(liveTier()), []);
+  return (
+    <div className="mx-auto mt-4 grid max-w-[640px] grid-cols-3 gap-2 sm:gap-3">
+      {priceTiers.map((t, i) => (
+        <div
+          key={t.amount}
+          className={`rounded-[14px] px-2 py-3 text-center sm:px-4 ${i === live ? "bg-[var(--ah-pink-hot)] text-white" : "sk-glass text-white/85"}`}
+        >
+          <p className="text-[9px] font-bold tracked sm:text-[10px]">{t.when}</p>
+          <p className={`mt-1 font-display text-[clamp(1.25rem,4.4vw,2rem)] leading-none tracking-[0.02em] ${i < live ? "line-through opacity-50" : ""}`}>{t.amount}</p>
+          <p className="mt-1 text-[10px] font-semibold opacity-80 sm:text-[11px]">{i === live ? "Live now · " + t.note : t.note}</p>
+        </div>
+      ))}
+    </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { brand } from "@/content/site";
-import { ahIndex, chapters, contactLine, hero, offer, preRegisterHref, premise, trip } from "@/content/afterhours";
+import { ahIndex, chapters, contactLine, hero, liveTier, offer, preRegisterHref, premise, priceTiers, trip } from "@/content/afterhours";
 import { PLOT_EVENTS, track } from "@/lib/analytics";
 import { JourneyMenu } from "../JourneyMenu";
 import { SectionLabel, Note } from "../Bits";
@@ -198,12 +198,12 @@ export function AfterHero() {
                   <dt className="text-[9px] tracked text-[var(--ah-bone)]/55">PRICE</dt>
                   <dd className="mt-1">
                     <a
-                      href={`https://wa.me/${contactLine.whatsapp}?text=${encodeURIComponent(contactLine.pricePrefill)}`}
+                      href={preRegisterHref}
                       target="_blank"
                       rel="noreferrer"
                       className="whitespace-nowrap font-display text-[clamp(0.85rem,2vw,1.3rem)] tracking-[0.03em] text-[var(--ah-bone)] underline decoration-[var(--ah-pink)] decoration-2 underline-offset-4 hover:text-[var(--ah-pink)]"
                     >
-                      {trip.price.confirmed ? trip.price.value : trip.price.pending.toUpperCase()} ↗
+                      <LivePrice /> ↗
                     </a>
                   </dd>
                 </div>
@@ -338,5 +338,17 @@ export function Premise() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** The live price tier. Server HTML shows the first tier; the browser swaps in today's. */
+function LivePrice() {
+  const [i, setI] = useState(0);
+  useEffect(() => setI(liveTier()), []);
+  const t = priceTiers[i];
+  return (
+    <>
+      {t.amount} <span className="text-[0.62em] text-[var(--ah-bone)]/70">{t.short}</span>
+    </>
   );
 }

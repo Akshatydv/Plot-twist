@@ -12,11 +12,12 @@
  *   - dates: 9–16 April 2027
  *   - the route: 9th Krabi · 10th Krabi and the Phi Phi tour · 11th–12th Koh
  *     Samui · 13th–15th Songkran in Phuket · 16th home
- *   - price: not published. The page says "Request for price".
+ *   - price (set Dec 2026), it goes up on two dates: ₹54,999 till 31 Dec 2026,
+ *     ₹59,999 from 1 to 20 Jan 2027, ₹64,999 from 21 Jan 2027 → `priceTiers`
  *   - the offer: the first 10 pre-registrations get a flat ₹5,000 off
  *
  * NOT CONFIRMED, and never invented:
- *   - the price, the seat count
+ *   - the seat count, the booking amount, cancellation terms
  *   - which beat lands at which hour inside a day (labelled as such)
  *   - the final inclusions list           → `included.confirmed: false`
  *   - anything about Songkran beyond what it is: no ticket, venue or
@@ -99,8 +100,24 @@ export const trip = {
   starts: "2027-04-09T00:00:00+07:00",
   dates: { confirmed: true, value: "9 — 16 APR", long: "9 APR 2027 — 16 APR 2027", pending: "" },
   duration: { confirmed: true, value: "8 DAYS · 7 NIGHTS", pending: "" },
-  price: { confirmed: false, value: "", pending: "Request for price" },
+  price: { confirmed: true, value: "FROM ₹54,999", pending: "" },
 } as const;
+
+/**
+ * The price goes up on two dates. `until` is the last moment of each tier,
+ * India time. The page shows the tier that is live for the visitor.
+ */
+export const priceTiers = [
+  { amount: "₹54,999", when: "BOOK BY 31 DEC 2026", short: "TILL 31 DEC", note: "Early bird", until: "2026-12-31T23:59:59+05:30" },
+  { amount: "₹59,999", when: "1 — 20 JAN 2027", short: "TILL 20 JAN", note: "Regular", until: "2027-01-20T23:59:59+05:30" },
+  { amount: "₹64,999", when: "FROM 21 JAN 2027", short: "FROM 21 JAN", note: "Last call", until: "" },
+] as const;
+
+/** The tier that is live at `now` (the last one once the others have passed). */
+export function liveTier(now: number = Date.now()): number {
+  const i = priceTiers.findIndex((t) => t.until && now <= Date.parse(t.until));
+  return i === -1 ? priceTiers.length - 1 : i;
+}
 
 /**
  * Pre-registration happens on WhatsApp: every PRE-REGISTER button opens the
@@ -112,7 +129,7 @@ export const preRegisterHref = `https://wa.me/917065555549?text=${encodeURICompo
 export const offer = {
   short: "FLAT ₹5,000 OFF",
   line: "The first 10 pre-registrations get a flat ₹5,000 off.",
-  ribbon: ["FIRST 10 PRE-REGISTRATIONS", "FLAT ₹5,000 OFF", "9 — 16 APRIL 2027", "SONGKRAN IN PHUKET", "REQUEST FOR PRICE"],
+  ribbon: ["FIRST 10 PRE-REGISTRATIONS", "FLAT ₹5,000 OFF", "9 — 16 APRIL 2027", "SONGKRAN IN PHUKET", "₹54,999 TILL 31 DEC", "₹59,999 TILL 20 JAN", "₹64,999 AFTER"],
   cta: "PRE-REGISTER",
 } as const;
 
@@ -459,7 +476,7 @@ export const included = {
   label: "WHAT'S INCLUDED",
   headline: "The plot is handled. You just show up wet.",
   confirmed: false,
-  pending: "This list is being finalised with the price. You get the final version in writing before you pay anything.",
+  pending: "This list is being finalised. You get the final version in writing before you pay anything.",
   items: [
     { k: "STAYS", v: "3 and 4-star properties in Krabi, Koh Samui and Phuket, shared rooms, breakfast on the house" },
     { k: "TRANSFERS", v: "Every move on the route: around Krabi, across to Koh Samui by road and ferry, and on to Phuket" },
@@ -527,5 +544,5 @@ export const credits = {
 export const contactLine = {
   whatsapp: "917065555549",
   prefill: "Hey Plot Twist 💦 tell me about Thailand: Songkran Edition",
-  pricePrefill: "Hey Plot Twist 💦 can I get the price for Thailand: Songkran Edition (9–16 April)?",
+  pricePrefill: "Hey Plot Twist 💦 can I get the details for Thailand: Songkran Edition (9–16 April)?",
 } as const;
