@@ -624,10 +624,6 @@ export function GuestRegistrationFlow({ tripId, trips, instagramUrl }: { tripId:
                 >
                   I have read and agree to the <DocLink href={trip.docPaths.privacy}>privacy notice</DocLink>.
                 </Check>
-                <p className="px-1 text-[0.82rem] leading-snug text-ink/60">
-                  Links open in a new tab, so you won’t lose anything you’ve typed. Agreeing doesn’t remove Plot Twist’s own responsibility to look
-                  after you.
-                </p>
               </div>
 
               <div className="mt-8">
@@ -642,10 +638,6 @@ export function GuestRegistrationFlow({ tripId, trips, instagramUrl }: { tripId:
                 </button>
                 <p className="sr-only" role="status" aria-live="polite">
                   {submitting ? "Saving your registration" : ""}
-                </p>
-                <p className="mt-4 text-center text-[0.82rem] leading-relaxed text-ink/60">
-                  Your information is handled carefully and used for trip coordination and the purposes in our{" "}
-                  <DocLink href={trip.docPaths.privacy}>privacy notice</DocLink>.
                 </p>
               </div>
             </form>
