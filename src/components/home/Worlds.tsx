@@ -318,7 +318,7 @@ function Panel({
 
         <div className="mt-auto" style={{ color: t.fg }}>
           <p className="font-display text-[clamp(0.8rem,2.4vw,1.05rem)] tracking-[0.2em]" style={{ color: t.accent2 }}>
-            {w.vibes.join("  •  ")}
+            {w.vibes.map((v) => v.replace(/ /g, "\u00a0")).join("  •  ")}
           </p>
 
           <motion.h3 className="relative mt-2" style={horizontal && !reduce ? { x: nameX } : undefined}>

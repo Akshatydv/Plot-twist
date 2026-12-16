@@ -21,6 +21,7 @@ import { GOA, facts as goaFacts, price as goaPrice } from "@/content/goa";
 import { trip as slTrip, price as slPrice } from "@/content/srilanka";
 import { trip as ahTrip, itinerary as ahItinerary, included as ahIncluded } from "@/content/afterhours";
 import { trip as blTrip, fromPrice as blFrom, included as blIncluded } from "@/content/bali";
+import { price as goaJanPrice } from "@/content/goaDec";
 import { brand } from "@/content/site";
 import { MEDIA, type MediaSlot } from "@/content/home";
 
@@ -138,7 +139,7 @@ const WORLD_LIST: World[] = [
     duration: slTrip.length,
     // ₹54,999, read from content/srilanka.ts.
     price: slPrice.confirmed ? rupees(slPrice.amount) : null,
-    status: { label: "WAITLIST OPEN", open: true },
+    status: { label: "SOLD OUT", open: false },
     media: MEDIA.SRILANKA_VIDEO,
     theme: {
       bg: "#1B1206",
@@ -150,6 +151,36 @@ const WORLD_LIST: World[] = [
         // Heavier through the middle than the other worlds: the bright coastal frames are
         // busy exactly where the facts sit, and white type on it needs a real floor.
         "linear-gradient(180deg,rgba(27,18,6,0.5) 0%,rgba(27,18,6,0.05) 26%,rgba(27,18,6,0.62) 46%,rgba(22,13,4,0.86) 64%,rgba(18,10,3,0.96) 100%)",
+    },
+  },
+  {
+    key: "goaopener",
+    group: "goa",
+    editionLabel: "Republic Day Weekend",
+    // Goa, 23–26 Jan 2027: the Republic Day weekend (was the 18–21 Dec Season Opener). Price from content/goaDec.ts.
+    journeyId: "GOA-JAN-2027",
+    href: hrefFor("GOA-JAN-2027"),
+    followHref: brand.instagramUrl,
+    name: "GOA",
+    label: "GOA · REPUBLIC DAY WEEKEND",
+    fineprint: goaJanPrice.confirmed ? goaJanPrice.note : goaJanPrice.pendingNote,
+    kicker: "REPUBLIC DAY WEEKEND",
+    tagline: "A luxury villa, a yacht sundowner and the long weekend. All the right people.",
+    vibes: ["LUXURY VILLA", "YACHT SUNDOWNER", "POOL PARTIES", "NIGHTLIFE"],
+    dates: "23–26 JAN 2027",
+    datesShort: "23–26 JAN",
+    duration: "4 DAYS · 3 NIGHTS",
+    price: goaJanPrice.confirmed ? rupees(goaJanPrice.amount) : "ON REQUEST",
+    status: { label: "APPLICATIONS OPEN", open: true },
+    media: MEDIA.GOA_VIDEO,
+    theme: {
+      bg: "#1F1410",
+      fg: "#FFF1DC",
+      accent: "#FF7A3D",
+      accent2: "#FFE9A8",
+      type: "brush",
+      scrim:
+        "linear-gradient(180deg,rgba(31,20,16,0.5) 0%,rgba(31,20,16,0.05) 35%,rgba(31,20,16,0.4) 60%,rgba(31,20,16,0.92) 100%),linear-gradient(90deg,rgba(43,15,28,0.45) 0%,transparent 60%)",
     },
   },
   {
@@ -197,13 +228,13 @@ const WORLD_LIST: World[] = [
     href: hrefFor("JOURNEY 6"),
     followHref: brand.instagramUrl,
     name: "BALI",
-    subname: "ONE ISLAND. THREE WORLDS.",
-    label: "BALI — SEMINYAK, GILI & UBUD",
+    subname: "HOLI EDITION",
+    label: "BALI — HOLI EDITION",
     edition: "Holi Edition",
     fineprint: `Not included: ${blIncluded.excluded.join(", ").toLowerCase()}. The final inclusions list is confirmed in writing before you pay.`,
     kicker: journeyById("JOURNEY 6")?.nav?.kicker ?? "20–27 MARCH 2027",
-    tagline: "Beach clubs and Holi in Seminyak, bicycles on Gili, then Ubud's jungle.",
-    vibes: ["SEMINYAK", "NUSA PENIDA", "GILI T", "UBUD"],
+    tagline: "Beach clubs, cliffs and colour. Bicycles and blue water. Then jungle, mud and waterfalls.",
+    vibes: ["SEMINYAK", "CANGGU", "ULUWATU", "GILI T", "NUSA PENIDA", "UBUD"],
     dates: blTrip.dates.value,
     datesShort: "20–27 MAR",
     duration: `${blTrip.duration.days} DAYS`,
@@ -223,36 +254,6 @@ const WORLD_LIST: World[] = [
       type: "display",
       scrim:
         "linear-gradient(180deg,rgba(13,34,25,0.5) 0%,rgba(13,34,25,0.05) 30%,rgba(13,34,25,0.55) 50%,rgba(9,24,17,0.88) 68%,rgba(6,16,11,0.96) 100%)",
-    },
-  },
-  {
-    key: "goaopener",
-    group: "goa",
-    editionLabel: "January",
-    // Goa, 23–26 Jan 2027 (was the 18–21 Dec Season Opener). Parked on the landing page.
-    journeyId: "GOA-JAN-2027",
-    href: hrefFor("GOA-JAN-2027"),
-    followHref: brand.instagramUrl,
-    name: "GOA",
-    label: "GOA · JANUARY",
-    fineprint: null,
-    kicker: "JANUARY",
-    tagline: "Four days. One yacht. All the right people.",
-    vibes: ["BOLLYWOOD NIGHT", "YACHT SUNSET", "SOUTH GOA", "PEOPLE"],
-    dates: "23–26 JAN 2027",
-    datesShort: "23–26 JAN",
-    duration: "4 DAYS · 3 NIGHTS",
-    price: "ON REQUEST",
-    status: { label: "APPLICATIONS OPEN", open: true },
-    media: MEDIA.GOA_VIDEO,
-    theme: {
-      bg: "#1F1410",
-      fg: "#FFF1DC",
-      accent: "#FF7A3D",
-      accent2: "#FFE9A8",
-      type: "brush",
-      scrim:
-        "linear-gradient(180deg,rgba(31,20,16,0.5) 0%,rgba(31,20,16,0.05) 35%,rgba(31,20,16,0.4) 60%,rgba(31,20,16,0.92) 100%),linear-gradient(90deg,rgba(43,15,28,0.45) 0%,transparent 60%)",
     },
   },
   {
@@ -287,11 +288,11 @@ const WORLD_LIST: World[] = [
 ];
 
 /**
- * PARKED, NOT DELETED. Goa (both departures) is off the landing page for now; Sri Lanka and Thailand are shown.
+ * PARKED, NOT DELETED. Goa New Year's is off the landing page (its URL redirects to the Republic Day weekend). Goa · Republic Day Weekend is shown.
  * The two Goa entries stay in WORLD_LIST, and the Goa journeys, pages, PDFs and posters are all still
  * live at their own URLs. To bring a trip back to the landing page, remove its key from this set.
  */
-const PARKED_KEYS = new Set<string>(["goaopener", "goa"]);
+const PARKED_KEYS = new Set<string>(["goa"]);
 
 /** Every trip the registry knows about, including parked ones. */
 export const ALL_WORLDS: World[] = WORLD_LIST.map((w) => ({ ...w, kicker: noNumber(w.kicker) }));
