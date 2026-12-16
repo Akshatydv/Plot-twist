@@ -15,13 +15,13 @@ export const JOURNEY_GOA_JAN: JourneyConfig = {
   retired: false,
   id: "GOA-JAN-2027",
   slug: "goa-january",
-  displayName: "Goa · January",
-  nav: { label: "GOA · JANUARY", kicker: "23–26 JAN" },
+  displayName: "Goa · Republic Day Weekend",
+  nav: { label: "GOA · REPUBLIC DAY WEEKEND", kicker: "23–26 JAN" },
   campaignId: "goa_jan_launch",
   seo: {
-    title: "Goa Group Trip, 23–26 Jan 2027 | Plot Twist",
+    title: "Goa Group Trip, Republic Day Weekend 23–26 Jan 2027 | Plot Twist",
     description:
-      "Four days in Goa, 23–26 Jan 2027: a luxury villa, Bollywood night, an all-white yacht sundowner, South Goa by road and a slow last morning, with sixteen people your age. Apply, and a real person reads every word of it.",
+      "The Republic Day long weekend in Goa, 23–26 Jan 2027: a luxury villa, Bollywood night, an all-white yacht sundowner, South Goa by road and a slow last morning, with sixteen people your age. Apply, and a real person reads every word of it.",
     startDate: "2027-01-23",
     endDate: "2027-01-26",
     destination: "Goa, India",

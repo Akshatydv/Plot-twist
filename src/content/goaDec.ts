@@ -102,7 +102,7 @@ export const GOA = {
  */
 export const goaHero = {
   /** The destination, stated flat, in the highest-attention slot on the site. */
-  eyebrow: `${GOA.destination} · ${GOA.when}`,
+  eyebrow: `${GOA.destination} · REPUBLIC DAY WEEKEND · ${GOA.when}`,
   /** The primary heading. Unchanged — this is the biggest, type-dominant element. */
   line1: "You've found",
   line2: "the plot.",
