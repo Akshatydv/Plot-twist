@@ -54,7 +54,7 @@ export async function HomePage() {
   const heroTrips: HeroTrip[] = [];
   for (const w of WORLDS) {
     if (!w.group) {
-      heroTrips.push({ key: w.key, label: w.label, href: w.href, journeyId: w.journeyId });
+      heroTrips.push({ key: w.key, label: w.label, name: w.name, edition: w.edition, dates: (w.datesShort ?? w.dates ?? "").replace(/\s*—\s*/g, "–") || undefined, href: w.href, journeyId: w.journeyId });
       continue;
     }
     const option = { label: w.editionLabel ?? w.label, dates: w.datesShort ?? w.dates ?? "DATES SOON", href: w.href, journeyId: w.journeyId };

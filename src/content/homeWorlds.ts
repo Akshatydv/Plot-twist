@@ -55,6 +55,8 @@ export type World = {
   name: string;
   /** A second line under the name on the panel, e.g. the edition. */
   subname?: string;
+  /** One or two words for the hero's "where to?" row, set small beside the name ("Songkran Edition"). */
+  edition?: string;
   /**
    * What the trip is CALLED in lists — the hero's "where to?" row, the menu and
    * the departures board. It can be longer than `name`: Thailand's panel says
@@ -124,6 +126,7 @@ const WORLD_LIST: World[] = [
     followHref: brand.instagramUrl,
     name: "SRI LANKA",
     label: "SRI LANKA",
+    edition: "New Year's",
     // The price line from content/srilanka.ts: tiers and "flights not included".
     fineprint: slPrice.confirmed ? slPrice.note : slPrice.pendingNote,
     kicker: journeyById("JOURNEY 4")?.nav?.kicker ?? "JOURNEY 4",
@@ -160,6 +163,7 @@ const WORLD_LIST: World[] = [
     // The edition sits under the name on the panel, and in the hero list as "Thailand — Songkran Edition".
     subname: "SONGKRAN EDITION",
     label: "THAILAND — SONGKRAN EDITION",
+    edition: "Songkran Edition",
     fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price on request. First 10 pre-registrations get a flat ₹5,000 off.`,
     kicker: journeyById("JOURNEY 5")?.nav?.kicker ?? "SONGKRAN EDITION",
     tagline: "Krabi, Phi Phi and Samui. Then Songkran in Phuket: the world's biggest water fight.",
@@ -195,12 +199,13 @@ const WORLD_LIST: World[] = [
     name: "BALI",
     subname: "ONE ISLAND. THREE WORLDS.",
     label: "BALI — SEMINYAK, GILI & UBUD",
+    edition: "Holi Edition",
     fineprint: `Not included: ${blIncluded.excluded.join(", ").toLowerCase()}. The final inclusions list is confirmed in writing before you pay.`,
     kicker: journeyById("JOURNEY 6")?.nav?.kicker ?? "20–27 MARCH 2027",
     tagline: "Beach clubs and Holi in Seminyak, bicycles on Gili, then Ubud's jungle.",
     vibes: ["SEMINYAK", "NUSA PENIDA", "GILI T", "UBUD"],
     dates: blTrip.dates.value,
-    datesShort: "MAR 20–27",
+    datesShort: "20–27 MAR",
     duration: `${blTrip.duration.days} DAYS`,
     price: blFrom(),
     status: { label: "APPLICATIONS OPEN", open: true },

@@ -13,6 +13,10 @@ export type HeroTrip = {
   key: string;
   /** "GOA", "BIR × BAROT", "THAILAND + EDC", "SRI LANKA". */
   label: string;
+  /** The short name the hero row sets big ("BALI"), with `edition` small beside it and `dates` at the right. */
+  name?: string;
+  edition?: string;
+  dates?: string;
   href: string | null;
   /** For analytics. Never the destination name. */
   journeyId: string | null;
@@ -169,7 +173,8 @@ export function HomeHero({ trips }: { trips: HeroTrip[] }) {
           */}
           <motion.nav className="mt-7" aria-label={homeHero.pick} {...intro(1.5)}>
             <p className="mb-3 text-[10px] font-semibold tracked text-sand/60">{homeHero.pick}</p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-3.5 sm:flex sm:flex-wrap sm:gap-x-9">
+            {/* Phones: one clean row per trip (name · edition | dates →). Wider: the same rows side by side. */}
+            <ul className="flex max-w-[34rem] flex-col border-b border-sand/30 sm:max-w-none sm:border-b-0 sm:flex-row sm:flex-wrap sm:gap-x-9 sm:gap-y-3.5">
               {trips.map((t, i) => {
                 const inner = (
                   <>
@@ -179,10 +184,14 @@ export function HomeHero({ trips }: { trips: HeroTrip[] }) {
                       className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-pink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
                       aria-hidden
                     />
-                    <span className="flex items-baseline gap-2 whitespace-nowrap pt-2.5">
-                      <span className="font-serif text-[clamp(1.15rem,4.6vw,1.45rem)] leading-none text-sand">{titleCase(t.label)}</span>
+                    <span className="flex items-center gap-3 whitespace-nowrap py-3 sm:py-0 sm:pt-2.5">
+                      <span className="flex min-w-0 items-baseline gap-2">
+                        <span className="font-serif text-[1.5rem] leading-none text-sand sm:text-[1.45rem]">{titleCase(t.name ?? t.label)}</span>
+                        {t.edition && <span className="truncate font-serif text-[0.95rem] italic leading-none text-[#FFB3CC]">{t.edition}</span>}
+                      </span>
+                      {t.dates && <span className="ml-auto text-[9.5px] font-semibold tracked text-sand/55 sm:ml-3">{t.dates}</span>}
                       <span
-                        className="text-sm leading-none text-pink opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100"
+                        className="text-sm leading-none text-pink transition-all duration-300 group-hover:translate-x-1 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
                         aria-hidden
                       >
                         →
