@@ -212,7 +212,7 @@ export function StickyCta() {
             <div className="flex items-center gap-3 border-t border-white/10 bg-[#0c0a0b]/92 px-4 py-3 backdrop-blur-sm">
               <div className="min-w-0 flex-1">
                 <span className="block truncate text-[9px] font-semibold tracked text-[var(--bl-pink)]">{sticky.meta}</span>
-                <span className="mt-0.5 block truncate font-hand text-[1.05rem] leading-none text-white/70">seven nights, three worlds</span>
+                <span className="mt-0.5 block truncate font-hand text-[1.05rem] leading-none text-white/70">seven nights, six places</span>
               </div>
               <a
                 href={sticky.href}

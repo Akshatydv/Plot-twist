@@ -121,7 +121,7 @@ export function Intro() {
 /* ------------------------------------------------------------------ */
 
 /**
- * Three worlds as one route. A line draws itself across (down, on a phone) as
+ * Six places, three chapters, one route. A line draws itself across (down, on a phone) as
  * you scroll, through the three stops, with the crossing written on each
  * join. Each world is a tall panel; on desktop the one under the pointer
  * widens and its clip plays, the others stay still.
@@ -137,12 +137,12 @@ export function JourneyGlance() {
     <section id="journey" ref={ref} className="relative overflow-hidden bg-[var(--bl-night)] px-5 py-24 sm:px-8 sm:py-32 lg:px-14">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-6 select-none overflow-hidden whitespace-nowrap font-display text-[18vw] leading-none text-white/[0.03]">
         <span className="bl-marquee inline-block">
-          SEMINYAK · GILI TRAWANGAN · UBUD · SEMINYAK · GILI TRAWANGAN · UBUD ·&nbsp;
+          {[...trip.route, ...trip.route].join(" · ")} ·&nbsp;
         </span>
       </div>
       <div className="relative mx-auto max-w-[1280px]">
         <SectionLabel index={baliIndex("journey")} label="THE JOURNEY AT A GLANCE" color="#fbf4ea" />
-        <MaskLines lines={["ONE ISLAND.", "THREE WORLDS."]} className="mt-8 font-display text-[clamp(2.8rem,8vw,6.6rem)] uppercase leading-[0.9] text-[var(--bl-bone)]" />
+        <MaskLines lines={["ONE ISLAND.", "SIX PLACES."]} className="mt-8 font-display text-[clamp(2.8rem,8vw,6.6rem)] uppercase leading-[0.9] text-[var(--bl-bone)]" />
         <Focus delay={0.2}>
           <p className="mt-6 max-w-[46ch] font-serif text-[clamp(1.15rem,2.4vw,1.5rem)] italic text-[var(--bl-bone)]/75">{trip.promise}</p>
         </Focus>
@@ -189,7 +189,14 @@ export function JourneyGlance() {
                     <span>CHAPTER {c.n}</span>
                     <span>{c.when}</span>
                   </span>
-                  <span className="mt-auto font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.9] text-white">{c.place}</span>
+                  <span className="mt-auto max-w-[12ch] font-display text-[clamp(2rem,3.6vw,3rem)] leading-[0.92] text-white">{c.headline}</span>
+                  <span className="mt-3 flex flex-wrap gap-1.5">
+                    {c.places.map((pl) => (
+                      <span key={pl} className="rounded-full border px-2.5 py-1 text-[9.5px] font-semibold tracked text-white" style={{ borderColor: c.tone }}>
+                        {pl}
+                      </span>
+                    ))}
+                  </span>
                   <span className="mt-3 flex items-center gap-3">
                     <span className="flex gap-1.5" aria-hidden>
                       {Array.from({ length: c.nights }).map((_, k) => (

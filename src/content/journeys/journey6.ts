@@ -33,10 +33,10 @@ export const JOURNEY_6: JourneyConfig = {
   nav: { label: "BALI", kicker: "20–27 MARCH 2027" },
   campaignId: "journey06_launch",
   seo: {
-    title: "Bali Group Trip, 20–27 March 2027: Seminyak, Gili & Ubud | Plot Twist",
+    title: "Bali Group Trip, Holi Edition, 20–27 March 2027 | Plot Twist",
     description:
-      "7 nights, 3 worlds: Seminyak beach clubs and Holi, Nusa Penida, Gili Trawangan by bicycle, then Ubud's jungle, ATVs and waterfalls. From ₹49,999, flights excluded.",
-    destination: "Seminyak, Gili Trawangan & Ubud, Bali, Indonesia",
+      "7 nights, 6 places: Seminyak, Canggu, Uluwatu, Gili T, Nusa Penida and Ubud. Beach clubs and Holi, Gili by bicycle, then the jungle, ATVs and waterfalls. From ₹49,999, flights excluded.",
+    destination: "Seminyak, Canggu, Uluwatu, Gili Trawangan, Nusa Penida & Ubud, Bali, Indonesia",
     image: "/videos/bali/hero-poster.jpg",
     startDate: "2027-03-20",
     endDate: "2027-03-27",
@@ -47,7 +47,7 @@ export const JOURNEY_6: JourneyConfig = {
 
   destination: {
     name: "Bali",
-    accepted: ["bali", "indonesia", "ubud", "seminyak", "gili", "gilitrawangan", "canggu"],
+    accepted: ["bali", "indonesia", "ubud", "seminyak", "gili", "gilitrawangan", "canggu", "uluwatu", "nusapenida"],
   },
 
   /** Unused by the bali variant (its hero is BaliHero). Kept destination-free. */

@@ -124,7 +124,14 @@ export const still = (c: Clip, alt: string, focus = "50% 50%"): MediaSlot => ({
 export const trip = {
   name: "BALI",
   tagline: ["ONE ISLAND.", "A THOUSAND PLOT TWISTS."] as const,
-  promise: "Seven nights. Three worlds. One unforgettable story.",
+  promise: "Seven nights. Six places. One unforgettable story.",
+  /**
+   * The route as the trip is sold: places VISITED, not where we sleep (the
+   * three bases are the chapters). Same order as the itinerary PDF.
+   * Uluwatu is not yet on a numbered day of `itinerary.days`: give it one
+   * there when the final schedule is set.
+   */
+  route: ["SEMINYAK", "CANGGU", "ULUWATU", "GILI T", "NUSA PENIDA", "UBUD"] as const,
   /** The first day. Bali is UTC+8. */
   starts: "2027-03-20T00:00:00+08:00",
   dates: { value: "20 — 27 MAR 2027", short: "20—27 MAR", long: "20 March — 27 March 2027" },
@@ -220,15 +227,15 @@ export const intro = {
   label: "NOT YOUR USUAL BALI TRIP",
   lead: "Some trips are about ticking places off a list. This one is about everything that happens in between.",
   lines: ["The spontaneous plans.", "The people you meet.", "The sunsets you didn't want to leave.", "The nights that turn into stories."] as const,
-  body: "We've put together three very different sides of Bali, with just the right mix of adventure, island life and unforgettable nights.",
+  body: "Six places across three very different sides of Bali, with just the right mix of adventure, island life and unforgettable nights.",
   scribble: "no itinerary-ticking. promise.",
   facts: [
     { k: "DURATION", v: "7N · 8D" },
     { k: "DATES", v: "20—27 MAR" },
-    { k: "DESTINATIONS", v: "3 WORLDS" },
+    { k: "PLACES", v: "6 PLACES" },
     { k: "THE CREW", v: "GROUP TRIP" },
   ],
-  cta: { label: "SEE THE THREE WORLDS", href: "#journey" },
+  cta: { label: "SEE THE ROUTE", href: "#journey" },
   frames: [
     clip(footage.friendsSunset, "Friends walking along a beach at sunset", "50% 50%"),
     still(footage.kelingking, "Kelingking's cliff and turquoise water from the air", "50% 50%"),
@@ -249,6 +256,10 @@ export type Chapter = {
   n: string;
   /** The place, as the route says it. */
   place: string;
+  /** The chapter as an experience — what the route panel sets big. */
+  headline: string;
+  /** The places this chapter visits (from trip.route). */
+  places: readonly string[];
   title: readonly string[];
   nights: number;
   when: string;
@@ -268,6 +279,8 @@ export const chapters: readonly Chapter[] = [
     id: "beginning",
     n: "01",
     place: "SEMINYAK",
+    headline: "BEACH CLUBS, CLIFFS & COLOUR",
+    places: ["SEMINYAK", "CANGGU", "ULUWATU", "NUSA PENIDA"],
     title: ["THE BALI", "BEGINNING"],
     nights: 3,
     when: "20 — 23 MAR",
@@ -294,6 +307,8 @@ export const chapters: readonly Chapter[] = [
     id: "gili",
     n: "02",
     place: "GILI TRAWANGAN",
+    headline: "BICYCLES & BLUE WATER",
+    places: ["GILI T"],
     title: ["LOST IN", "GILI"],
     nights: 2,
     when: "23 — 25 MAR",
@@ -320,6 +335,8 @@ export const chapters: readonly Chapter[] = [
     id: "ubud",
     n: "03",
     place: "UBUD",
+    headline: "JUNGLE, MUD & WATERFALLS",
+    places: ["UBUD"],
     title: ["THE UBUD", "RESET"],
     nights: 2,
     when: "25 — 27 MAR",
@@ -362,7 +379,7 @@ export type ItineraryDay = {
 
 export const itinerary = {
   label: "DAY BY DAY",
-  title: ["EIGHT DAYS.", "THREE WORLDS."] as const,
+  title: ["EIGHT DAYS.", "SIX PLACES."] as const,
   sub: "Tap a day to open it. Timings inside each day are shared closer to departure.",
   days: [
     {
