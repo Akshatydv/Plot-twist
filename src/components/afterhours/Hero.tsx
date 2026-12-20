@@ -101,8 +101,8 @@ export function AfterHero() {
               transition={{ duration: 0.8, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="whitespace-nowrap rounded-full bg-[var(--ah-pink-hot)] px-2.5 py-1 text-white">{offer.short}</span>
-              <span className="whitespace-nowrap sm:hidden">FIRST 10 ONLY</span>
-              <span className="hidden whitespace-nowrap sm:inline">FIRST 10 PRE-REGISTRATIONS</span>
+              <span className="whitespace-nowrap sm:hidden">FIRST 5 SPOTS</span>
+              <span className="hidden whitespace-nowrap sm:inline">FIRST 5 SPOTS · TILL 25 DEC</span>
             </motion.a>
             <motion.p
               className="text-[10px] font-semibold tracked text-[var(--ah-pink)] sm:text-[11px]"

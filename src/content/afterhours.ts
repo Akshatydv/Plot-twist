@@ -12,9 +12,9 @@
  *   - dates: 9–16 April 2027
  *   - the route: 9th Krabi · 10th Krabi and the Phi Phi tour · 11th–12th Koh
  *     Samui · 13th–15th Songkran in Phuket · 16th home
- *   - price (set Dec 2026), it goes up on two dates: ₹54,999 till 31 Dec 2026,
- *     ₹59,999 from 1 to 20 Jan 2027, ₹64,999 from 21 Jan 2027 → `priceTiers`
- *   - the offer: the first 10 pre-registrations get a flat ₹5,000 off
+ *   - price (set 20 Dec 2026): ₹49,999 for the first 5 spots till 25 Dec 2026,
+ *     ₹54,999 from 26 Dec 2026 to 1 Jan 2027, ₹59,999 from 2 Jan 2027 → `priceTiers`
+ *   - the old "first 10 get ₹5,000 off" offer is withdrawn (20 Dec 2026)
  *
  * NOT CONFIRMED, and never invented:
  *   - the seat count, the booking amount, cancellation terms
@@ -100,7 +100,7 @@ export const trip = {
   starts: "2027-04-09T00:00:00+07:00",
   dates: { confirmed: true, value: "9 — 16 APR", long: "9 APR 2027 — 16 APR 2027", pending: "" },
   duration: { confirmed: true, value: "8 DAYS · 7 NIGHTS", pending: "" },
-  price: { confirmed: true, value: "FROM ₹54,999", pending: "" },
+  price: { confirmed: true, value: "FROM ₹49,999", pending: "" },
 } as const;
 
 /**
@@ -108,9 +108,9 @@ export const trip = {
  * India time. The page shows the tier that is live for the visitor.
  */
 export const priceTiers = [
-  { amount: "₹54,999", when: "BOOK BY 31 DEC 2026", short: "TILL 31 DEC", note: "Early bird", until: "2026-12-31T23:59:59+05:30" },
-  { amount: "₹59,999", when: "1 — 20 JAN 2027", short: "TILL 20 JAN", note: "Regular", until: "2027-01-20T23:59:59+05:30" },
-  { amount: "₹64,999", when: "FROM 21 JAN 2027", short: "FROM 21 JAN", note: "Last call", until: "" },
+  { amount: "₹49,999", when: "FIRST 5 SPOTS · TILL 25 DEC", short: "FIRST 5 SPOTS", note: "Early bird", until: "2026-12-25T23:59:59+05:30" },
+  { amount: "₹54,999", when: "26 DEC — 1 JAN 2027", short: "TILL 1 JAN", note: "Regular", until: "2027-01-01T23:59:59+05:30" },
+  { amount: "₹59,999", when: "FROM 2 JAN 2027", short: "FROM 2 JAN", note: "Last call", until: "" },
 ] as const;
 
 /** The tier that is live at `now` (the last one once the others have passed). */
@@ -123,13 +123,13 @@ export function liveTier(now: number = Date.now()): number {
  * Pre-registration happens on WhatsApp: every PRE-REGISTER button opens the
  * Thailand line with this message filled in.
  */
-export const preRegisterHref = `https://wa.me/917065555549?text=${encodeURIComponent("Hey Plot Twist 💦 I want to pre-register for Thailand: Songkran Edition (9–16 April). Am I in the first 10 for the ₹5,000 off?")}`;
+export const preRegisterHref = `https://wa.me/917065555549?text=${encodeURIComponent("Hey Plot Twist 💦 I want to pre-register for Thailand: Songkran Edition (9–16 April). Please send me the details and today's price.")}`;
 
-/** The launch offer. Shown in the hero, on the ribbon, the sticky bar and the final frame. */
+/** The launch price: the first 5 spots at ₹49,999 till 25 Dec. Shown in the hero, on the ribbon and the final frame. */
 export const offer = {
-  short: "FLAT ₹5,000 OFF",
-  line: "The first 10 pre-registrations get a flat ₹5,000 off.",
-  ribbon: ["FIRST 10 PRE-REGISTRATIONS", "FLAT ₹5,000 OFF", "9 — 16 APRIL 2027", "SONGKRAN IN PHUKET", "₹54,999 TILL 31 DEC", "₹59,999 TILL 20 JAN", "₹64,999 AFTER"],
+  short: "₹49,999",
+  line: "₹49,999 for the first 5 spots, till 25 December. Then ₹54,999 till 1 January, and ₹59,999 from 2 January.",
+  ribbon: ["FIRST 5 SPOTS", "₹49,999 TILL 25 DEC", "9 — 16 APRIL 2027", "SONGKRAN IN PHUKET", "₹54,999 TILL 1 JAN", "₹59,999 FROM 2 JAN"],
   cta: "PRE-REGISTER",
 } as const;
 
@@ -375,7 +375,7 @@ export const itinerary = {
   ],
   days: [
     {
-      day: "01", date: "9", ground: "krabi", tag: "KRABI · ARRIVAL", title: "TOUCHDOWN", where: "ARRIVE IN KRABI", short: "KRABI",
+      day: "01", date: "9", ground: "krabi", tag: "KRABI · ARRIVAL", title: "HELLO, KRABI", where: "ARRIVE IN KRABI", short: "KRABI",
       beats: [
         { when: "DAY", what: "Arrive in Krabi. Your trip leader is waiting" },
         { when: "DAY", what: "Check in, first swim, first cold drink" },
@@ -400,7 +400,7 @@ export const itinerary = {
       slot: still(photos.phiphiAerial, "The Phi Phi islands from the air, turquoise water dotted with boats", "50% 58%"), scribble: "water you can see through",
     },
     {
-      day: "03", date: "11", ground: "samui", tag: "KOH SAMUI · THE GULF", title: "COAST TO COAST", where: "KRABI → KOH SAMUI", short: "SAMUI",
+      day: "03", date: "11", ground: "samui", tag: "KOH SAMUI · THE GULF", title: "HELLO, KOH SAMUI", where: "KRABI → KOH SAMUI", short: "SAMUI",
       beats: [
         { when: "MORNING", what: "Breakfast, then the road across to the Gulf coast" },
         { when: "DAY", what: "Ferry over to Koh Samui, check in, pool" },
@@ -529,7 +529,7 @@ export const sticky = {
   short: "I'M IN",
   href: preRegisterHref,
   meta: "THAILAND · SONGKRAN EDITION",
-  line: "9–16 Apr · first 10 get ₹5,000 off",
+  line: "9–16 Apr · from ₹49,999, first 5 spots",
 } as const;
 
 export const credits = {

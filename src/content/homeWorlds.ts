@@ -195,7 +195,7 @@ const WORLD_LIST: World[] = [
     subname: "SONGKRAN EDITION",
     label: "THAILAND — SONGKRAN EDITION",
     edition: "Songkran Edition",
-    fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. Price on request. First 10 pre-registrations get a flat ₹5,000 off.`,
+    fineprint: `Not included: ${ahIncluded.excluded.join(", ").toLowerCase()}. From ₹49,999 for the first 5 spots (till 25 Dec), then ₹54,999 till 1 Jan and ₹59,999 from 2 Jan.`,
     kicker: journeyById("JOURNEY 5")?.nav?.kicker ?? "SONGKRAN EDITION",
     tagline: "Krabi, Phi Phi and Samui. Then Songkran in Phuket: the world's biggest water fight.",
     vibes: ["SONGKRAN", "PHI PHI", "KOH SAMUI", "KRABI"],
