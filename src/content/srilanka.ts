@@ -927,7 +927,7 @@ export const details = {
     { k: "FLIGHTS", v: "Not included. Land in Colombo (CMB) around 5 PM on 29 December. For the 4th, check your departure time with us before you book: Ella is a long drive from the airport." },
     { k: "BOOKING AMOUNT", v: "₹10,000 books your seat. That is all you pay now." },
     { k: "THE BALANCE", v: "The rest is due by 7 December 2026." },
-    { k: "CANCELLATION", v: "Plans change, and we get it. Cancel by 20 November 2026 and it is free: your ₹10,000 comes straight back. After that the booking amount stays with us, because from that point we start paying our stays, transport and vendors to hold your seat." },
+    { k: "CANCELLATION", v: "Cancelling before 19 December 2026 costs 50% of the trip price. Within 10 days of the trip (on or after 19 December) the trip price is 100% non-refundable, because by then your stays, transport and vendors are booked and paid for." },
     { k: "ROOMS", v: "Rooms are shared with others in the group. Coming with a friend? Tell us and we put you together." },
     { k: "THE NIGHTS OUT", v: "We plan every night out. Entry tickets and drinks are yours to buy at the venue." },
     { k: "COMING SOLO", v: "Nobody knows each other on day one, and by night two nobody remembers that." },

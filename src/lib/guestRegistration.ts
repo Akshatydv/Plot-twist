@@ -102,7 +102,7 @@ export const GUEST_TRIPS = {
     place: "Sri Lanka",
     emergencyNumber: "119 in Sri Lanka",
     consentVersions: {
-      terms: "sri-lanka-2026-terms-4",
+      terms: "sri-lanka-2026-terms-5",
       conduct: "sri-lanka-2026-conduct-2",
       declaration: "sri-lanka-2026-declaration-1",
       privacy: "privacy-2026-12-15",

@@ -25,7 +25,7 @@ function C({ n, children }: { n: string; children: ReactNode }) {
 /**
  * TRIP TERMS — Sri Lanka (New Year Takeover).
  *
- * Commercial facts (price, full payment, cancellation (none refunded within 15 days, else 50% charge), inclusions, twin
+ * Commercial facts (price, full payment, cancellation (non-refundable within 10 days, else 50% charge), inclusions, twin
  * sharing) are the ones published in the Sri Lanka itinerary, December 2026.
  * The protective clauses are written to the limit of what Indian law usually
  * allows (savings clause in 17.4) but have NOT been reviewed by a lawyer.
@@ -72,8 +72,7 @@ export default function SriLankaTripTermsPage() {
 
       <DocSection n="3" title="Cancellation, no-shows and transfers">
         <C n="3.1">
-          If you cancel, you must tell us in writing (WhatsApp or email). <strong className="text-sand">No refund is due if you cancel within 15 days
-          before the Trip starts, that is, on or after 14 December 2026.</strong> If you cancel before that date, the cancellation charge is 50% of
+          If you cancel, you must tell us in writing (WhatsApp or email). <strong className="text-sand">If you cancel within 10 days before the Trip starts, that is, on or after 19 December 2026, the Trip price is 100% non-refundable and no refund of any kind is due.</strong> If you cancel before 19 December 2026, the cancellation charge is 50% of
           the Trip price and the balance is refunded to the original payment method within a reasonable time. These charges apply because stays,
           transport and vendors are booked and paid for in advance on your behalf.
         </C>
